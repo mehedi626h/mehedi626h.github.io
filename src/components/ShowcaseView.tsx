@@ -1,19 +1,19 @@
 import React, { useState } from 'react';
 import {
   ArrowDownRight,
-  ArrowUpRight,
   Camera,
-  ExternalLink,
+  Check,
+  Copy,
   FileText,
+  Globe,
+  Linkedin,
   Mail,
-  MapPin,
   Pencil,
-  Phone,
+  Send,
   Trash2,
 } from 'lucide-react';
 import { FigureItem, PageId, PortfolioData } from '../types/portfolio';
 import { HoneycombCanvas } from './HoneycombCanvas';
-import { QrCodeGraphic } from './QrCodeGraphic';
 
 interface ShowcaseViewProps {
   data: PortfolioData;
@@ -91,6 +91,16 @@ export function ShowcaseView({
       : allFreelance.filter((p) => p.id === freelanceFilter);
 
   const heroDisplayName = (profile.fullName || profile.name).replace(/^Md\.\s*/i, '');
+  const shortFirstName = heroDisplayName.trim().split(/\s+/)[0] || 'Mehedi';
+
+  const [contactName, setContactName] = useState('');
+  const [contactEmail, setContactEmail] = useState('');
+  const [contactSubject, setContactSubject] = useState('');
+  const [contactMessage, setContactMessage] = useState('');
+  const [contactError, setContactError] = useState<string | null>(null);
+  const [draftPrepared, setDraftPrepared] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedDraft, setCopiedDraft] = useState(false);
 
   const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -99,6 +109,63 @@ export function ShowcaseView({
     }
     e.target.value = '';
   };
+
+  const handleCopyEmail = async () => {
+    if (!profile.email) return;
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard API may be unavailable in restricted contexts
+    }
+  };
+
+  const formatDraftBody = () => {
+    const sender = [contactName.trim(), contactEmail.trim() ? `<${contactEmail.trim()}>` : '']
+      .filter(Boolean)
+      .join(' ');
+    return `${contactMessage.trim()}\n\n--\nFrom: ${sender || 'Portfolio visitor'}`;
+  };
+
+  const handlePrepareEmail = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!contactName.trim() || !contactEmail.trim() || !contactMessage.trim()) {
+      setContactError('Please enter your name, email, and message.');
+      setDraftPrepared(false);
+      return;
+    }
+    setContactError(null);
+    const subject =
+      contactSubject.trim() || `Portfolio Inquiry from ${contactName.trim()}`;
+    const body = formatDraftBody();
+    const mailtoUrl = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    const link = document.createElement('a');
+    link.href = mailtoUrl;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    setDraftPrepared(true);
+    setCopiedDraft(false);
+  };
+
+  const handleCopyDraft = async () => {
+    const subject =
+      contactSubject.trim() || `Portfolio Inquiry from ${contactName.trim() || 'Visitor'}`;
+    const fullText = `To: ${profile.email}\nSubject: ${subject}\n\n${formatDraftBody()}`;
+    try {
+      await navigator.clipboard.writeText(fullText);
+      setCopiedDraft(true);
+      setTimeout(() => setCopiedDraft(false), 2000);
+    } catch {
+      // Ignore clipboard failure
+    }
+  };
+
+  const stripProtocol = (url: string) =>
+    url.replace(/^https?:\/\/(www\.)?/i, '').replace(/\/$/, '');
+
+  const toHref = (url: string) => (url.startsWith('http') ? url : `https://${url}`);
 
   return (
     <div className="w-full">
@@ -957,102 +1024,267 @@ export function ShowcaseView({
         </div>
       </section>
 
-      {/* Footer Contact Band */}
-      <footer
+      {/* Section 7: Contact & Send a Message */}
+      <section
         id="contact"
-        className="bg-[#0F172A] dark:bg-[#060A14] text-white border-t border-slate-800 scroll-mt-16"
+        className="relative overflow-hidden bg-[#F7F9FB] dark:bg-[#0B1120] border-t border-[#E2E8F0] dark:border-slate-800/80 scroll-mt-16 transition-colors duration-200"
       >
-        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-14">
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-            <div className="md:col-span-8">
-              <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
-                Let&apos;s Connect
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 text-sm text-slate-300">
-                <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#2DD4BF] shrink-0" />
-                  {profile.email ? (
-                    <a
-                      href={`mailto:${profile.email}`}
-                      className="hover:text-white underline-offset-4 hover:underline"
-                    >
-                      {profile.email}
-                    </a>
-                  ) : (
-                    <span>Add email in Edit Studio</span>
-                  )}
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#2DD4BF] shrink-0" />
-                  {profile.phone ? (
-                    <a
-                      href={`tel:${profile.phone.replace(/\s+/g, '')}`}
-                      className="hover:text-white underline-offset-4 hover:underline"
-                    >
-                      {profile.phone}
-                    </a>
-                  ) : (
-                    <span>Add phone in Edit Studio</span>
-                  )}
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <ExternalLink className="w-4 h-4 text-[#2DD4BF] shrink-0" />
-                  <a
-                    href={
-                      profile.linkedin.startsWith('http')
-                        ? profile.linkedin
-                        : `https://${profile.linkedin}`
-                    }
-                    target="_blank"
-                    rel="noreferrer"
-                    className="truncate hover:text-white underline-offset-4 hover:underline"
-                  >
-                    {profile.linkedin}
-                  </a>
-                </div>
-                <div className="flex items-center gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#2DD4BF] shrink-0" />
-                  <span>{profile.location}</span>
-                </div>
-              </div>
+        <HoneycombCanvas darkMode={darkMode} />
 
-              {data.referenceLinks && data.referenceLinks.length > 0 && (
-                <div className="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-                  <span className="text-[#2DD4BF] font-semibold">Profiles:</span>
-                  {data.referenceLinks.map((ref) => (
+        <div className="relative z-10 max-w-[1200px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
+            {/* Left Column: Direct Contact Info */}
+            <div className="lg:col-span-5">
+              <h2 className="font-display text-3xl sm:text-[34px] font-extrabold tracking-tight text-[#0F172A] dark:text-white">
+                Contact
+              </h2>
+              <p className="text-[15.5px] leading-[1.68] text-[#475569] dark:text-slate-300 mt-3.5 max-w-[38ch]">
+                Open to FEA/CFD simulation collaborations, CAD design projects, research
+                discussions, and engineering opportunities.
+              </p>
+
+              <div className="mt-9 border-y border-[#E2E8F0] dark:border-slate-800 divide-y divide-[#E2E8F0] dark:divide-slate-800">
+                {/* Email row with Copy button */}
+                {profile.email && (
+                  <div className="py-4 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <Mail className="w-5 h-5 text-[#0D9488] dark:text-[#2DD4BF] shrink-0" />
+                      <div className="min-w-0">
+                        <div className="font-mono text-[11px] font-medium text-[#64748B] dark:text-slate-400">
+                          Email
+                        </div>
+                        <a
+                          href={`mailto:${profile.email}`}
+                          className="block text-[14.5px] font-semibold text-[#0F172A] dark:text-white hover:text-[#0D9488] dark:hover:text-[#2DD4BF] truncate transition-colors"
+                        >
+                          {profile.email}
+                        </a>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleCopyEmail}
+                      className="px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-700 hover:bg-[#F8FAFC] dark:hover:bg-slate-800 text-xs font-semibold text-[#0F172A] dark:text-slate-100 inline-flex items-center gap-1.5 shrink-0 cursor-pointer transition-colors"
+                    >
+                      {copiedEmail ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#0D9488] dark:text-[#2DD4BF]" />
+                          <span>Copied</span>
+                        </>
+                      ) : (
+                        <>
+                          <Copy className="w-3.5 h-3.5 text-[#475569] dark:text-slate-400" />
+                          <span>Copy</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                )}
+
+                {/* LinkedIn row */}
+                {profile.linkedin && (
+                  <div className="py-4 flex items-center justify-between gap-4">
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <Linkedin className="w-5 h-5 text-[#0D9488] dark:text-[#2DD4BF] shrink-0" />
+                      <div className="min-w-0">
+                        <div className="font-mono text-[11px] font-medium text-[#64748B] dark:text-slate-400">
+                          LinkedIn
+                        </div>
+                        <a
+                          href={toHref(profile.linkedin)}
+                          target="_blank"
+                          rel="noreferrer"
+                          className="block text-[14.5px] font-semibold text-[#0F172A] dark:text-white hover:text-[#0D9488] dark:hover:text-[#2DD4BF] truncate transition-colors"
+                        >
+                          {stripProtocol(profile.linkedin)}
+                        </a>
+                      </div>
+                    </div>
                     <a
-                      key={ref.id}
-                      href={ref.url.startsWith('http') ? ref.url : `https://${ref.url}`}
+                      href={toHref(profile.linkedin)}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-slate-300 hover:text-white inline-flex items-center gap-1 underline-offset-4 hover:underline"
+                      className="text-xs font-medium text-[#64748B] dark:text-slate-400 hover:text-[#0D9488] dark:hover:text-[#2DD4BF] shrink-0 transition-colors"
                     >
-                      {ref.label}
-                      <ArrowUpRight className="w-3 h-3 text-[#2DD4BF]" />
+                      Open
                     </a>
+                  </div>
+                )}
+
+                {/* Additional Profile Links (GrabCAD, Upwork, etc.) */}
+                {data.referenceLinks &&
+                  data.referenceLinks.map((ref) => (
+                    <div key={ref.id} className="py-4 flex items-center justify-between gap-4">
+                      <div className="flex items-center gap-3.5 min-w-0">
+                        <Globe className="w-5 h-5 text-[#0D9488] dark:text-[#2DD4BF] shrink-0" />
+                        <div className="min-w-0">
+                          <div className="font-mono text-[11px] font-medium text-[#64748B] dark:text-slate-400">
+                            {ref.label}
+                          </div>
+                          <a
+                            href={toHref(ref.url)}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="block text-[14.5px] font-semibold text-[#0F172A] dark:text-white hover:text-[#0D9488] dark:hover:text-[#2DD4BF] truncate transition-colors"
+                          >
+                            {stripProtocol(ref.url)}
+                          </a>
+                        </div>
+                      </div>
+                      <a
+                        href={toHref(ref.url)}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="text-xs font-medium text-[#64748B] dark:text-slate-400 hover:text-[#0D9488] dark:hover:text-[#2DD4BF] shrink-0 transition-colors"
+                      >
+                        Open
+                      </a>
+                    </div>
                   ))}
-                </div>
-              )}
+              </div>
             </div>
-            <div className="md:col-span-4 flex md:justify-end">
-              <div className="flex flex-col items-center gap-2">
-                <QrCodeGraphic
-                  url={profile.qrUrl || profile.websiteOrGithub || `https://${profile.linkedin}`}
-                  customImage={profile.customQrImage}
-                  size={120}
-                />
-                <span className="text-xs text-slate-400">Scan digital profile</span>
+
+            {/* Right Column: Send a Message Card */}
+            <div className="lg:col-span-7">
+              <div className="rounded-2xl bg-white/95 dark:bg-slate-900/95 border border-[#E2E8F0] dark:border-slate-800 shadow-[0_8px_30px_rgba(15,23,42,0.04)] p-6 sm:p-8 lg:p-9">
+                <h3 className="font-display text-xl sm:text-[22px] font-bold tracking-tight text-[#0F172A] dark:text-white">
+                  Send a Message
+                </h3>
+                <p className="text-sm text-[#475569] dark:text-slate-400 mt-1.5">
+                  Composes a formatted email draft directly to{' '}
+                  <span className="font-medium text-[#0F172A] dark:text-slate-200">
+                    {profile.email}
+                  </span>
+                  .
+                </p>
+
+                <form onSubmit={handlePrepareEmail} className="mt-6 space-y-5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1.5"
+                      >
+                        Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        value={contactName}
+                        onChange={(e) => setContactName(e.target.value)}
+                        placeholder="Your name"
+                        className="w-full h-11 px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-slate-950 border border-[#CBD5E1] dark:border-slate-700 text-sm text-[#0F172A] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30 focus:border-[#0D9488] transition-colors"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1.5"
+                      >
+                        Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        value={contactEmail}
+                        onChange={(e) => setContactEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        className="w-full h-11 px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-slate-950 border border-[#CBD5E1] dark:border-slate-700 text-sm text-[#0F172A] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30 focus:border-[#0D9488] transition-colors"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-subject"
+                      className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1.5"
+                    >
+                      Subject{' '}
+                      <span className="font-normal text-[#64748B] dark:text-slate-400">
+                        (optional)
+                      </span>
+                    </label>
+                    <input
+                      id="contact-subject"
+                      type="text"
+                      value={contactSubject}
+                      onChange={(e) => setContactSubject(e.target.value)}
+                      placeholder="FEA/CFD collaboration, CAD project, or inquiry"
+                      className="w-full h-11 px-3.5 rounded-lg bg-[#F8FAFC] dark:bg-slate-950 border border-[#CBD5E1] dark:border-slate-700 text-sm text-[#0F172A] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30 focus:border-[#0D9488] transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label
+                      htmlFor="contact-message"
+                      className="block text-xs font-semibold text-[#0F172A] dark:text-slate-200 mb-1.5"
+                    >
+                      Message
+                    </label>
+                    <textarea
+                      id="contact-message"
+                      rows={5}
+                      value={contactMessage}
+                      onChange={(e) => setContactMessage(e.target.value)}
+                      placeholder="Share a brief overview of your project, timeline, or question..."
+                      className="w-full px-3.5 py-3 rounded-lg bg-[#F8FAFC] dark:bg-slate-950 border border-[#CBD5E1] dark:border-slate-700 text-sm text-[#0F172A] dark:text-white placeholder:text-[#94A3B8] dark:placeholder:text-slate-500 focus:outline-none focus:ring-2 focus:ring-[#0D9488]/30 focus:border-[#0D9488] transition-colors resize-y"
+                    />
+                  </div>
+
+                  {contactError && (
+                    <p className="text-xs font-medium text-red-600 dark:text-red-400">
+                      {contactError}
+                    </p>
+                  )}
+
+                  <div className="flex flex-wrap items-center gap-3 pt-1">
+                    <button
+                      type="submit"
+                      className="px-5 py-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-sm font-semibold inline-flex items-center gap-2 transition-colors cursor-pointer shadow-sm"
+                    >
+                      <Send className="w-4 h-4" />
+                      <span>Prepare Email</span>
+                    </button>
+
+                    {draftPrepared && (
+                      <div className="flex flex-wrap items-center gap-3 text-xs text-[#0F766E] dark:text-[#2DD4BF]">
+                        <span className="font-medium">
+                          Email draft opened in your mail app.
+                        </span>
+                        <button
+                          type="button"
+                          onClick={handleCopyDraft}
+                          className="underline underline-offset-2 font-semibold hover:opacity-80 cursor-pointer"
+                        >
+                          {copiedDraft ? 'Copied draft!' : 'Copy message'}
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </form>
               </div>
             </div>
           </div>
-          <div className="mt-10 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
-            <span>
-              {profile.fullName || profile.name} · {profile.institution}
-            </span>
-            <span>
-              {publicMode ? profile.location : 'Ready for A4 multi-page PDF export & PDF import'}
-            </span>
-          </div>
+        </div>
+      </section>
+
+      {/* Slim Footer Strip */}
+      <footer className="bg-[#F7F9FB] dark:bg-[#0B1120] border-t border-[#E2E8F0] dark:border-slate-800/80 transition-colors duration-200">
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-6 flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-[#64748B] dark:text-slate-400">
+          <span>
+            © {new Date().getFullYear()} {shortFirstName} · Materials Science &amp; Engineering,
+            RUET.
+          </span>
+          <a
+            href="#overview"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById('overview')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="hover:text-[#0D9488] dark:hover:text-[#2DD4BF] transition-colors"
+          >
+            Back to top
+          </a>
         </div>
       </footer>
     </div>
