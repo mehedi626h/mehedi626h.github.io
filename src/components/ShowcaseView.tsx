@@ -1,6 +1,18 @@
 import React, { useState } from 'react';
-import { ArrowUpRight, Mail, MapPin, Phone, ExternalLink, FileText, Pencil } from 'lucide-react';
+import {
+  ArrowDownRight,
+  ArrowUpRight,
+  Camera,
+  ExternalLink,
+  FileText,
+  Mail,
+  MapPin,
+  Pencil,
+  Phone,
+  Trash2,
+} from 'lucide-react';
 import { FigureItem, PageId, PortfolioData } from '../types/portfolio';
+import { HoneycombCanvas } from './HoneycombCanvas';
 import { QrCodeGraphic } from './QrCodeGraphic';
 
 interface ShowcaseViewProps {
@@ -9,14 +21,38 @@ interface ShowcaseViewProps {
   onSwitchToA4: () => void;
   onEditSection: (tab: PageId) => void;
   publicMode?: boolean;
+  darkMode?: boolean;
+  onUploadPhoto?: (file: File) => void;
+  onRemovePhoto?: () => void;
 }
+
+const MARQUEE_TOOLS = [
+  'MATLAB',
+  'Python',
+  'ANSYS SpaceClaim',
+  'ANSYS Mechanical',
+  'ANSYS Fluent',
+  'SolidWorks',
+  'Autodesk Fusion 360',
+  'KeyShot',
+  'COMSOL',
+  'Blender',
+  'Meshmixer',
+  'Power BI',
+  'Excel',
+  'SSMS',
+];
 
 function UnboxedMeta({ items }: { items: string[] }) {
   return (
-    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#5A5D5B]">
+    <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-medium text-[#64748B] dark:text-slate-400">
       {items.map((item, i) => (
         <React.Fragment key={`${item}-${i}`}>
-          {i > 0 && <span aria-hidden="true" className="text-[#B8BBB8]">·</span>}
+          {i > 0 && (
+            <span aria-hidden="true" className="text-[#CBD5E1] dark:text-slate-600">
+              ·
+            </span>
+          )}
           <span>{item}</span>
         </React.Fragment>
       ))}
@@ -30,6 +66,9 @@ export function ShowcaseView({
   onSwitchToA4,
   onEditSection,
   publicMode = false,
+  darkMode = false,
+  onUploadPhoto,
+  onRemovePhoto,
 }: ShowcaseViewProps) {
   const {
     profile,
@@ -51,176 +90,290 @@ export function ShowcaseView({
       ? allFreelance
       : allFreelance.filter((p) => p.id === freelanceFilter);
 
-  const nameTokens = (profile.fullName || profile.name || 'MH')
-    .split(/\s+/)
-    .filter((t) => !/^md\.?$/i.test(t));
-  const initials = (nameTokens.length ? nameTokens : ['MH'])
-    .slice(0, 2)
-    .map((s) => s[0]?.toUpperCase() || '')
-    .join('');
+  const heroDisplayName = (profile.fullName || profile.name).replace(/^Md\.\s*/i, '');
+
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file && onUploadPhoto) {
+      onUploadPhoto(file);
+    }
+    e.target.value = '';
+  };
 
   return (
     <div className="w-full">
-      {/* Section 1: Editorial Split Hero */}
-      <section id="overview" className="bg-[#242626] text-white border-b border-white/10">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-14 lg:py-20">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
-            <div className="lg:col-span-6 flex flex-col justify-between gap-8">
-              <div>
-                <div className="flex items-center gap-4 mb-6">
-                  {profile.photoUrl ? (
-                    <img
-                      src={profile.photoUrl}
-                      alt={profile.fullName || profile.name}
-                      referrerPolicy="no-referrer"
-                      className="w-16 h-16 rounded-full object-cover border border-white/15 shrink-0"
-                    />
-                  ) : (
-                    <div className="w-14 h-14 rounded-full bg-[#3A6B6E]/25 border border-[#3A6B6E]/60 flex items-center justify-center shrink-0">
-                      <span className="font-display font-bold text-lg text-[#8CC0C3]">
-                        {initials}
-                      </span>
-                    </div>
-                  )}
-                  <div className="text-sm font-display font-semibold text-[#8CC0C3]">
-                    {profile.kicker}
-                  </div>
-                </div>
+      {/* Section 1: Dynamic Honeycomb Engineering Hero */}
+      <section
+        id="overview"
+        className="relative overflow-hidden bg-[#F7F9FB] dark:bg-[#0B1120] border-b border-[#E2E8F0] dark:border-slate-800/80 min-h-[clamp(480px,74vh,640px)] flex flex-col justify-between transition-colors duration-200"
+      >
+        {/* Interactive Honeycomb Background Canvas */}
+        <HoneycombCanvas darkMode={darkMode} />
 
-                <h1
-                  className="font-display font-bold tracking-tight text-white text-[clamp(2.4rem,4.5vw,3.75rem)] leading-[1.04]"
-                  style={{ textWrap: 'balance' }}
-                >
-                  {profile.fullName || profile.name}
-                </h1>
-
-                <p className="text-lg text-[#D5D8D6] mt-4 leading-relaxed font-medium">
-                  {profile.headline}
-                </p>
-                <p className="text-sm text-[#9CA3A0] mt-1.5">{profile.subheadline}</p>
-
-                <p className="text-[15px] text-[#C2C7C4] leading-[1.65] mt-6 max-w-[60ch] text-justify">
-                  {profile.bio ||
-                    `Undergraduate in Materials Science & Engineering at ${profile.institution} (${profile.graduationWindow}). Focusing on FEA structural validation, SIMP topology optimization, CFD airflow studies, and precision SolidWorks modeling for motorsport and freelance hardware prototyping.`}
-                </p>
+        {/* Hero Main Content */}
+        <div className="relative z-10 max-w-[1200px] w-full mx-auto px-6 lg:px-10 py-10 lg:py-14 flex-1 flex items-center">
+          <div className="w-full flex flex-col sm:flex-row items-center justify-between gap-8 sm:gap-6 lg:gap-12">
+            {/* Left Copy Column */}
+            <div className="w-full sm:flex-1 min-w-0 flex flex-col items-start">
+              <div className="text-[13px] font-semibold tracking-tight text-[#0D9488] dark:text-[#2DD4BF]">
+                RUET · {profile.location}
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <h1
+                className="font-display font-extrabold tracking-[-0.03em] text-[#0F172A] dark:text-white text-[clamp(2rem,4.2vw,3.35rem)] leading-[1.06] mt-2.5"
+                style={{ textWrap: 'balance' }}
+              >
+                {heroDisplayName}
+              </h1>
+
+              <p className="text-[15px] md:text-[17px] text-[#334155] dark:text-slate-300 mt-3.5 leading-[1.5] font-medium max-w-[38ch]">
+                Materials Science &amp; Engineering Student
+                <br />
+                <span className="text-[#475569] dark:text-slate-400">
+                  | FEA/CFD &amp; CAD Optimization Engineer
+                </span>
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 mt-7">
                 <a
                   href="#projects"
-                  className="px-5 py-2.5 rounded-lg bg-[#3A6B6E] hover:bg-[#467E82] text-white text-sm font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2"
+                  className="px-5 py-2.5 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] text-white text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 shadow-sm"
                 >
-                  Explore Case Studies
-                  <ArrowUpRight className="w-4 h-4" />
+                  <span>View Projects</span>
+                  <ArrowDownRight className="w-4 h-4" />
                 </a>
-                {publicMode ? (
-                  <a
-                    href="#contact"
-                    className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2"
+                <a
+                  href="#contact"
+                  className="px-5 py-2.5 rounded-lg bg-white/95 dark:bg-slate-900/95 border border-[#CBD5E1] dark:border-slate-700 hover:bg-[#F8FAFC] dark:hover:bg-slate-800 text-[#0F172A] dark:text-slate-100 text-[13.5px] font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2"
+                >
+                  <Mail className="w-4 h-4" />
+                  <span>Contact</span>
+                </a>
+              </div>
+
+              {!publicMode && (
+                <div className="flex flex-wrap items-center gap-3.5 mt-5 text-xs font-medium text-[#64748B] dark:text-slate-400">
+                  <button
+                    type="button"
+                    onClick={onSwitchToA4}
+                    className="inline-flex items-center gap-1.5 hover:text-[#0D9488] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer"
                   >
-                    <Mail className="w-4 h-4" />
-                    Contact
-                  </a>
+                    <FileText className="w-3.5 h-3.5" />
+                    <span>View A4 Print Sheets</span>
+                  </button>
+                  <span aria-hidden="true" className="text-[#CBD5E1] dark:text-slate-700">
+                    ·
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => onEditSection('cover')}
+                    className="inline-flex items-center gap-1.5 hover:text-[#0D9488] dark:hover:text-[#2DD4BF] transition-colors cursor-pointer"
+                  >
+                    <Pencil className="w-3.5 h-3.5" />
+                    <span>Edit Profile</span>
+                  </button>
+                </div>
+              )}
+            </div>
+
+            {/* Right Circular Portrait Frame with Upload Option */}
+            <div className="shrink-0 flex flex-col items-center justify-center gap-2.5">
+              <div className="relative p-2.5 md:p-3.5 rounded-full border border-[#0D9488]/20 dark:border-teal-400/20">
+                {!publicMode ? (
+                  <label
+                    title={
+                      profile.photoUrl
+                        ? 'Click to change profile picture'
+                        : 'Click to upload circular profile picture'
+                    }
+                    className="group relative w-[195px] h-[195px] sm:w-[205px] sm:h-[205px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px] rounded-full border-2 border-[#0D9488] dark:border-teal-400 overflow-hidden flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-[1.01] block bg-[#F1F5F7] dark:bg-slate-900"
+                  >
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePhotoChange}
+                      className="sr-only"
+                    />
+                    {profile.photoUrl ? (
+                      <>
+                        <img
+                          src={profile.photoUrl}
+                          alt={profile.fullName || profile.name}
+                          referrerPolicy="no-referrer"
+                          className="w-full h-full object-cover"
+                        />
+                        <div className="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 text-white">
+                          <Camera className="w-5 h-5" />
+                          <span className="text-xs font-semibold">Change photo</span>
+                        </div>
+                      </>
+                    ) : (
+                      <div className="w-full h-full portrait-grid-bg flex flex-col items-center justify-center gap-1.5 md:gap-2.5 px-4 text-center select-none">
+                        <svg
+                          viewBox="0 0 120 120"
+                          className="w-14 h-14 md:w-20 md:h-20 lg:w-[88px] lg:h-[88px] text-[#334155] dark:text-slate-400"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <circle
+                            cx="60"
+                            cy="44"
+                            r="22"
+                            stroke="#0D9488"
+                            strokeWidth="1.5"
+                            strokeDasharray="4 4"
+                            opacity="0.7"
+                          />
+                          <circle
+                            cx="60"
+                            cy="44"
+                            r="15"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                          />
+                          <path
+                            d="M30 96c0-16.5 13.4-28 30-28s30 11.5 30 28"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                        <div className="px-3 py-1 rounded border border-[#CBD5E1] dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 font-mono text-[9.5px] md:text-[10.5px] font-semibold tracking-[0.14em] text-[#334155] dark:text-slate-200 uppercase">
+                          PROFILE_PHOTO
+                        </div>
+                        <span className="text-[9.5px] md:text-[10.5px] leading-tight text-[#64748B] dark:text-slate-400">
+                          Click to upload circular portrait
+                        </span>
+                      </div>
+                    )}
+                  </label>
                 ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={onSwitchToA4}
-                      className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
-                    >
-                      <FileText className="w-4 h-4" />
-                      View A4 Print Sheets
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => onEditSection('cover')}
-                      className="px-4 py-2.5 rounded-lg text-[#B5BCBA] hover:text-white hover:bg-white/5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer"
-                    >
-                      <Pencil className="w-3.5 h-3.5" />
-                      Edit Profile
-                    </button>
-                  </>
+                  <div className="relative w-[195px] h-[195px] sm:w-[205px] sm:h-[205px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px] rounded-full border-2 border-[#0D9488] dark:border-teal-400 overflow-hidden flex items-center justify-center bg-[#F1F5F7] dark:bg-slate-900">
+                    {profile.photoUrl ? (
+                      <img
+                        src={profile.photoUrl}
+                        alt={profile.fullName || profile.name}
+                        referrerPolicy="no-referrer"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="w-full h-full portrait-grid-bg flex flex-col items-center justify-center gap-1.5 md:gap-2.5 px-4 text-center select-none">
+                        <svg
+                          viewBox="0 0 120 120"
+                          className="w-14 h-14 md:w-20 md:h-20 lg:w-[88px] lg:h-[88px] text-[#334155] dark:text-slate-400"
+                          fill="none"
+                          aria-hidden="true"
+                        >
+                          <circle
+                            cx="60"
+                            cy="44"
+                            r="22"
+                            stroke="#0D9488"
+                            strokeWidth="1.5"
+                            strokeDasharray="4 4"
+                            opacity="0.7"
+                          />
+                          <circle
+                            cx="60"
+                            cy="44"
+                            r="15"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                          />
+                          <path
+                            d="M30 96c0-16.5 13.4-28 30-28s30 11.5 30 28"
+                            stroke="currentColor"
+                            strokeWidth="2.2"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                        <div className="px-3 py-1 rounded border border-[#CBD5E1] dark:border-slate-700 bg-white/95 dark:bg-slate-900/95 font-mono text-[9.5px] md:text-[10.5px] font-semibold tracking-[0.14em] text-[#334155] dark:text-slate-200 uppercase">
+                          PROFILE_PHOTO
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 )}
               </div>
-            </div>
 
-            {/* Right Dominant Hero Visual */}
-            <div className="lg:col-span-6 flex items-center">
-              <button
-                type="button"
-                onClick={() => onInspectFigure(vesaProject.heroFigure)}
-                className="group relative w-full aspect-[1907/1014] rounded-xl overflow-hidden bg-[#232525] border border-white/10 text-left cursor-zoom-in focus-visible:outline-2 focus-visible:outline-[#7AB3B6]"
-              >
-                <img
-                  src={vesaProject.heroFigure.src}
-                  alt={vesaProject.heroFigure.alt}
-                  referrerPolicy="no-referrer"
-                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
-                />
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent px-5 pt-8 pb-4">
-                  <div className="text-xs font-medium text-[#8CC0C3]">
-                    Featured Study · Ansys Mechanical
-                  </div>
-                  <div className="font-display font-semibold text-base text-white mt-0.5">
-                    {vesaProject.title}
-                  </div>
-                </div>
-              </button>
+              {/* Subtle photo action strip inside AI Studio */}
+              {!publicMode && profile.photoUrl && onRemovePhoto && (
+                <button
+                  type="button"
+                  onClick={onRemovePhoto}
+                  className="text-[11px] font-medium text-[#64748B] hover:text-red-600 dark:text-slate-400 dark:hover:text-red-400 inline-flex items-center gap-1 cursor-pointer"
+                >
+                  <Trash2 className="w-3 h-3" />
+                  Remove photo
+                </button>
+              )}
             </div>
           </div>
+        </div>
 
-          {/* Full-width 4-Column Key Metrics Strip */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-12 pt-8 border-t border-white/10">
-            <div className="rounded-lg bg-white/[0.04] border border-white/10 px-5 py-4">
-              <div className="font-mono tabular-nums text-2xl font-bold text-[#8CC0C3]">
-                {vesaProject.metrics[0]?.value || '27%'}
-              </div>
-              <div className="text-xs font-medium text-[#D5D8D6] mt-1">
-                VESA Mount Mass Reduction
-              </div>
-            </div>
-            <div className="rounded-lg bg-white/[0.04] border border-white/10 px-5 py-4">
-              <div className="font-mono tabular-nums text-2xl font-bold text-[#8CC0C3]">
-                {allFreelance.length}
-              </div>
-              <div className="text-xs font-medium text-[#D5D8D6] mt-1">
-                Client CAD &amp; Print Engagements
-              </div>
-            </div>
-            <div className="rounded-lg bg-white/[0.04] border border-white/10 px-5 py-4">
-              <div className="font-mono tabular-nums text-2xl font-bold text-[#8CC0C3]">
-                {credentials.tools.length}
-              </div>
-              <div className="text-xs font-medium text-[#D5D8D6] mt-1">
-                CAD, FEA &amp; Rendering Suites
-              </div>
-            </div>
-            <div className="rounded-lg bg-white/[0.04] border border-white/10 px-5 py-4">
-              <div className="font-mono tabular-nums text-2xl font-bold text-[#8CC0C3]">
-                CSWP
-              </div>
-              <div className="text-xs font-medium text-[#D5D8D6] mt-1">
-                SolidWorks Professional Certified
-              </div>
+        {/* Bottom Rolling Software Marquee Strip */}
+        <div className="relative z-10 w-full max-w-[1200px] mx-auto px-6 lg:px-10 pb-6">
+          <div className="border-t border-[#E2E8F0] dark:border-slate-800/80 pt-5 marquee-container marquee-mask overflow-hidden">
+            <div className="marquee-track">
+              {[...MARQUEE_TOOLS, ...MARQUEE_TOOLS].map((tool, i) => (
+                <div
+                  key={`${tool}-${i}`}
+                  className="inline-flex items-center gap-2 pr-9 sm:pr-11 text-[13px] font-semibold text-[#1E293B] dark:text-slate-200 whitespace-nowrap"
+                >
+                  <span
+                    aria-hidden="true"
+                    className="inline-block w-1.5 h-1.5 rotate-45 bg-[#0D9488] dark:bg-[#2DD4BF] shrink-0"
+                  />
+                  <span>{tool}</span>
+                </div>
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Section 2: Featured Engineering Case Studies (VESA + FSAE) */}
-      <section id="projects" className="max-w-[1280px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-[#E2E3DF]">
-          <div>
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#202120]">
-              <span className="text-[#3A6B6E] mr-2.5">01.</span>
-              Featured Engineering Case Studies
-            </h2>
+      {/* Section 2: About */}
+      <section
+        id="about"
+        className="bg-white dark:bg-[#0F172A] border-b border-[#E2E8F0] dark:border-slate-800/80 scroll-mt-16 transition-colors duration-200"
+      >
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-14 lg:py-16">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div className="lg:col-span-4">
+              <h2 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
+                About Me
+              </h2>
+              <p className="text-sm text-[#0D9488] dark:text-[#2DD4BF] font-medium mt-1.5">
+                {profile.degree}
+              </p>
+              <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1">
+                {profile.institution} · {profile.graduationWindow}
+              </p>
+            </div>
+            <div className="lg:col-span-8">
+              <p className="text-[15.5px] leading-[1.72] text-[#334155] dark:text-slate-300 text-justify">
+                {profile.bio}
+              </p>
+            </div>
           </div>
+        </div>
+      </section>
+
+      {/* Section 3: Featured Engineering Case Studies (VESA + FSAE + Freelance) */}
+      <section
+        id="projects"
+        className="max-w-[1200px] mx-auto px-6 lg:px-10 py-16 lg:py-20 scroll-mt-16"
+      >
+        <div className="flex flex-wrap items-end justify-between gap-4 pb-8 border-b border-[#E2E8F0] dark:border-slate-800">
+          <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
+            <span className="text-[#0D9488] dark:text-[#2DD4BF] mr-2.5">01.</span>
+            Featured Engineering Case Studies
+          </h2>
           {!publicMode && (
             <button
               type="button"
               onClick={() => onEditSection('vesa')}
-              className="text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] hover:opacity-80 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <Pencil className="w-3.5 h-3.5" />
               Edit Case Studies
@@ -229,14 +382,14 @@ export function ShowcaseView({
         </div>
 
         {/* Project 1: VESA Topology Optimization */}
-        <article className="mt-10 pb-14 border-b border-[#E2E3DF]">
+        <article className="mt-10 pb-14 border-b border-[#E2E8F0] dark:border-slate-800">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5">
               <UnboxedMeta items={vesaProject.disciplines} />
-              <h3 className="font-display text-2xl font-bold text-[#202120] mt-2 leading-snug">
+              <h3 className="font-display text-2xl font-bold text-[#0F172A] dark:text-white mt-2 leading-snug">
                 {vesaProject.title}
               </h3>
-              <p className="text-[15px] leading-[1.68] text-[#4B4E4C] mt-4 text-justify">
+              <p className="text-[15px] leading-[1.68] text-[#475569] dark:text-slate-300 mt-4 text-justify">
                 {vesaProject.description}
               </p>
 
@@ -244,15 +397,17 @@ export function ShowcaseView({
                 {vesaProject.metrics.map((m) => (
                   <div
                     key={m.id}
-                    className="rounded-lg bg-white border border-[#E2E3DF] px-3.5 py-3"
+                    className="rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 px-3.5 py-3"
                   >
-                    <div className="font-mono tabular-nums text-xl font-bold text-[#3A6B6E]">
+                    <div className="font-mono tabular-nums text-xl font-bold text-[#0D9488] dark:text-[#2DD4BF]">
                       {m.value}
                     </div>
-                    <div className="text-[11px] font-semibold text-[#202120] mt-0.5 leading-tight">
+                    <div className="text-[11px] font-semibold text-[#0F172A] dark:text-slate-100 mt-0.5 leading-tight">
                       {m.label}
                     </div>
-                    <div className="text-[11px] text-[#6B6E6C]">{m.sublabel}</div>
+                    <div className="text-[11px] text-[#64748B] dark:text-slate-400">
+                      {m.sublabel}
+                    </div>
                   </div>
                 ))}
               </div>
@@ -268,7 +423,7 @@ export function ShowcaseView({
                       <button
                         type="button"
                         onClick={() => onInspectFigure(fig)}
-                        className="w-full aspect-[1907/1014] rounded-xl overflow-hidden border border-[#E2E3DF] block cursor-zoom-in hover:opacity-95 transition-opacity"
+                        className="w-full aspect-[1907/1014] rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-slate-800 block cursor-zoom-in hover:opacity-95 transition-opacity"
                         style={{ backgroundColor: fig.bg || '#232525' }}
                       >
                         <img
@@ -278,7 +433,9 @@ export function ShowcaseView({
                           className="w-full h-full object-contain"
                         />
                       </button>
-                      <p className="text-xs text-[#6B6E6C] mt-2 leading-snug">{fig.caption}</p>
+                      <p className="text-xs text-[#64748B] dark:text-slate-400 mt-2 leading-snug">
+                        {fig.caption}
+                      </p>
                     </div>
                   ))}
               </div>
@@ -291,7 +448,7 @@ export function ShowcaseView({
                       <button
                         type="button"
                         onClick={() => onInspectFigure(fig)}
-                        className="w-full aspect-[4/3] rounded-xl overflow-hidden border border-[#E2E3DF] block cursor-zoom-in hover:opacity-95 transition-opacity"
+                        className="w-full aspect-[4/3] rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-slate-800 block cursor-zoom-in hover:opacity-95 transition-opacity"
                         style={{ backgroundColor: fig.bg || '#F4F3EF' }}
                       >
                         <img
@@ -303,14 +460,16 @@ export function ShowcaseView({
                           }`}
                         />
                       </button>
-                      <p className="text-xs text-[#6B6E6C] mt-2 leading-snug">{fig.caption}</p>
+                      <p className="text-xs text-[#64748B] dark:text-slate-400 mt-2 leading-snug">
+                        {fig.caption}
+                      </p>
                     </div>
                   ))}
                   <div className="flex flex-col">
                     <button
                       type="button"
                       onClick={() => onInspectFigure(vesaProject.drawingFigure)}
-                      className="w-full aspect-[2576/1821] rounded-xl overflow-hidden border border-[#E2E3DF] block cursor-zoom-in hover:opacity-95 transition-opacity"
+                      className="w-full aspect-[2576/1821] rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-slate-800 block cursor-zoom-in hover:opacity-95 transition-opacity"
                       style={{ backgroundColor: vesaProject.drawingFigure.bg || '#EFEEE7' }}
                     >
                       <img
@@ -320,7 +479,7 @@ export function ShowcaseView({
                         className="w-full h-full object-contain"
                       />
                     </button>
-                    <p className="text-xs text-[#6B6E6C] mt-2 leading-snug">
+                    <p className="text-xs text-[#64748B] dark:text-slate-400 mt-2 leading-snug">
                       {vesaProject.drawingFigure.caption}
                     </p>
                   </div>
@@ -331,7 +490,7 @@ export function ShowcaseView({
                     <button
                       type="button"
                       onClick={() => onInspectFigure(vesaProject.posterFigure!)}
-                      className="w-full aspect-[3179/4494] rounded-xl overflow-hidden border border-[#E2E3DF] block cursor-zoom-in hover:opacity-95 transition-opacity"
+                      className="w-full aspect-[3179/4494] rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-slate-800 block cursor-zoom-in hover:opacity-95 transition-opacity"
                       style={{ backgroundColor: vesaProject.posterFigure.bg || '#F4F3EF' }}
                     >
                       <img
@@ -341,7 +500,7 @@ export function ShowcaseView({
                         className="w-full h-full object-contain"
                       />
                     </button>
-                    <p className="text-xs text-[#6B6E6C] mt-2 leading-snug">
+                    <p className="text-xs text-[#64748B] dark:text-slate-400 mt-2 leading-snug">
                       {vesaProject.posterFigure.caption}
                     </p>
                   </div>
@@ -352,14 +511,14 @@ export function ShowcaseView({
         </article>
 
         {/* Project 2: Formula SAE */}
-        <article className="mt-12 pb-14 border-b border-[#E2E3DF]">
+        <article className="mt-12 pb-14 border-b border-[#E2E8F0] dark:border-slate-800">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-5">
               <UnboxedMeta items={fsaeProject.disciplines} />
-              <h3 className="font-display text-2xl font-bold text-[#202120] mt-2 leading-snug">
+              <h3 className="font-display text-2xl font-bold text-[#0F172A] dark:text-white mt-2 leading-snug">
                 {fsaeProject.title}
               </h3>
-              <p className="text-[15px] leading-[1.68] text-[#4B4E4C] mt-4 text-justify">
+              <p className="text-[15px] leading-[1.68] text-[#475569] dark:text-slate-300 mt-4 text-justify">
                 {fsaeProject.description}
               </p>
 
@@ -368,17 +527,17 @@ export function ShowcaseView({
                   {fsaeProject.specs.map((spec) => (
                     <div
                       key={spec.id}
-                      className="rounded-lg bg-white border border-[#E2E3DF] px-4 py-3"
+                      className="rounded-lg bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 px-4 py-3"
                     >
                       <div className="flex items-baseline justify-between gap-2">
-                        <span className="font-display text-sm font-bold text-[#202120]">
+                        <span className="font-display text-sm font-bold text-[#0F172A] dark:text-slate-100">
                           {spec.title}
                         </span>
-                        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#3A6B6E]">
+                        <span className="font-mono text-[10.5px] font-semibold uppercase tracking-wider text-[#0D9488] dark:text-[#2DD4BF]">
                           {spec.standard}
                         </span>
                       </div>
-                      <p className="text-xs leading-[1.55] text-[#555856] mt-1 text-justify">
+                      <p className="text-xs leading-[1.55] text-[#475569] dark:text-slate-400 mt-1 text-justify">
                         {spec.details}
                       </p>
                     </div>
@@ -390,7 +549,7 @@ export function ShowcaseView({
                 <button
                   type="button"
                   onClick={() => onEditSection('fsae')}
-                  className="mt-5 text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer"
+                  className="mt-5 text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] hover:opacity-80 inline-flex items-center gap-1.5 cursor-pointer"
                 >
                   <Pencil className="w-3.5 h-3.5" />
                   Edit FSAE Entry
@@ -403,7 +562,7 @@ export function ShowcaseView({
                 <button
                   type="button"
                   onClick={() => onInspectFigure(fsaeProject.heroFigure)}
-                  className="w-full aspect-[2576/1821] rounded-xl overflow-hidden border border-[#E2E3DF] block cursor-zoom-in hover:opacity-95 transition-opacity"
+                  className="w-full aspect-[2576/1821] rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-slate-800 block cursor-zoom-in hover:opacity-95 transition-opacity"
                   style={{ backgroundColor: fsaeProject.heroFigure.bg || '#EFF2F6' }}
                 >
                   <img
@@ -413,14 +572,16 @@ export function ShowcaseView({
                     className="w-full h-full object-contain"
                   />
                 </button>
-                <p className="text-xs text-[#6B6E6C] mt-2">{fsaeProject.heroFigure.caption}</p>
+                <p className="text-xs text-[#64748B] dark:text-slate-400 mt-2">
+                  {fsaeProject.heroFigure.caption}
+                </p>
               </div>
               {fsaeProject.supportingFigures.map((fig) => (
                 <div key={fig.id} className="flex flex-col">
                   <button
                     type="button"
                     onClick={() => onInspectFigure(fig)}
-                    className="w-full aspect-[2576/1821] rounded-xl overflow-hidden border border-[#E2E3DF] block cursor-zoom-in hover:opacity-95 transition-opacity"
+                    className="w-full aspect-[2576/1821] rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-slate-800 block cursor-zoom-in hover:opacity-95 transition-opacity"
                     style={{ backgroundColor: fig.bg || '#EFF2F6' }}
                   >
                     <img
@@ -430,7 +591,9 @@ export function ShowcaseView({
                       className="w-full h-full object-contain"
                     />
                   </button>
-                  <p className="text-xs text-[#6B6E6C] mt-2 min-h-[20px]">{fig.caption}</p>
+                  <p className="text-xs text-[#64748B] dark:text-slate-400 mt-2 min-h-[20px]">
+                    {fig.caption}
+                  </p>
                 </div>
               ))}
             </div>
@@ -440,22 +603,20 @@ export function ShowcaseView({
         {/* Freelance CAD & Reverse Engineering */}
         <div className="mt-12">
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8">
-            <div>
-              <h3 className="font-display text-2xl font-bold text-[#202120]">
-                <span className="text-[#3A6B6E] mr-2">02.</span>
-                Freelance CAD &amp; Prototyping
-              </h3>
-            </div>
+            <h3 className="font-display text-2xl font-bold text-[#0F172A] dark:text-white">
+              <span className="text-[#0D9488] dark:text-[#2DD4BF] mr-2">02.</span>
+              Freelance CAD &amp; Prototyping
+            </h3>
 
             {/* Interactive Filter Tabs */}
-            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#E9EAE6] rounded-lg">
+            <div className="flex flex-wrap items-center gap-1 p-1 bg-[#E2E8F0]/80 dark:bg-slate-800/80 rounded-lg">
               <button
                 type="button"
                 onClick={() => setFreelanceFilter('all')}
                 className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   freelanceFilter === 'all'
-                    ? 'bg-white text-[#202120] shadow-sm'
-                    : 'text-[#5A5D5B] hover:text-[#202120]'
+                    ? 'bg-white dark:bg-slate-900 text-[#0F172A] dark:text-white shadow-sm'
+                    : 'text-[#475569] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white'
                 }`}
               >
                 All ({allFreelance.length})
@@ -467,8 +628,8 @@ export function ShowcaseView({
                   onClick={() => setFreelanceFilter(p.id)}
                   className={`px-3 py-1.5 text-xs font-semibold rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                     freelanceFilter === p.id
-                      ? 'bg-white text-[#202120] shadow-sm'
-                      : 'text-[#5A5D5B] hover:text-[#202120]'
+                      ? 'bg-white dark:bg-slate-900 text-[#0F172A] dark:text-white shadow-sm'
+                      : 'text-[#475569] dark:text-slate-400 hover:text-[#0F172A] dark:hover:text-white'
                   }`}
                 >
                   {p.code}. {p.title.split(' ').slice(0, 2).join(' ')}
@@ -481,11 +642,11 @@ export function ShowcaseView({
             {visibleFreelance.map((proj) => (
               <div
                 key={proj.id}
-                className="rounded-xl bg-white border border-[#E2E3DF] p-6 flex flex-col gap-4"
+                className="rounded-xl bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 p-6 flex flex-col gap-4"
               >
                 <div>
-                  <h4 className="font-display text-lg font-bold text-[#202120] leading-snug">
-                    <span className="text-[#3A6B6E] mr-1.5">{proj.code}.</span>
+                  <h4 className="font-display text-lg font-bold text-[#0F172A] dark:text-white leading-snug">
+                    <span className="text-[#0D9488] dark:text-[#2DD4BF] mr-1.5">{proj.code}.</span>
                     {proj.title}
                   </h4>
                   <div className="mt-1.5">
@@ -514,7 +675,7 @@ export function ShowcaseView({
                         onClick={() => onInspectFigure(fig)}
                         className={`w-full ${
                           proj.figures.length === 2 ? 'aspect-video' : 'aspect-[4/3]'
-                        } rounded-lg overflow-hidden border border-[#E2E3DF] block cursor-zoom-in hover:opacity-95 transition-opacity`}
+                        } rounded-lg overflow-hidden border border-[#E2E8F0] dark:border-slate-800 block cursor-zoom-in hover:opacity-95 transition-opacity`}
                         style={{ backgroundColor: fig.bg || '#F4F3EF' }}
                       >
                         <img
@@ -526,14 +687,14 @@ export function ShowcaseView({
                           }`}
                         />
                       </button>
-                      <p className="text-[11px] text-[#6B6E6C] mt-1.5 leading-tight min-h-[28px]">
+                      <p className="text-[11px] text-[#64748B] dark:text-slate-400 mt-1.5 leading-tight min-h-[28px]">
                         {fig.caption}
                       </p>
                     </div>
                   ))}
                 </div>
 
-                <p className="text-sm leading-relaxed text-[#4B4E4C] mt-auto text-justify">
+                <p className="text-sm leading-relaxed text-[#475569] dark:text-slate-300 mt-auto text-justify">
                   {proj.description}
                 </p>
               </div>
@@ -542,19 +703,22 @@ export function ShowcaseView({
         </div>
       </section>
 
-      {/* Section 3: Simulation Studies */}
-      <section id="simulations" className="bg-white border-y border-[#E2E3DF]">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
+      {/* Section 4: Simulation Studies */}
+      <section
+        id="simulations"
+        className="bg-white dark:bg-[#0F172A] border-y border-[#E2E8F0] dark:border-slate-800/80 scroll-mt-16 transition-colors duration-200"
+      >
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
             <div className="max-w-2xl">
-              <h2 className="font-display text-3xl font-bold tracking-tight text-[#202120]">
-                <span className="text-[#3A6B6E] mr-2.5">03.</span>
+              <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
+                <span className="text-[#0D9488] dark:text-[#2DD4BF] mr-2.5">03.</span>
                 {simulationsProject.title}
               </h2>
               <div className="mt-2">
                 <UnboxedMeta items={simulationsProject.disciplines} />
               </div>
-              <p className="text-[15px] text-[#4B4E4C] leading-relaxed mt-3 text-justify">
+              <p className="text-[15px] text-[#475569] dark:text-slate-300 leading-relaxed mt-3 text-justify">
                 {simulationsProject.description}
               </p>
             </div>
@@ -562,7 +726,7 @@ export function ShowcaseView({
               <button
                 type="button"
                 onClick={() => onEditSection('simulations')}
-                className="text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                className="text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] hover:opacity-80 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
               >
                 <Pencil className="w-3.5 h-3.5" />
                 Edit Simulations
@@ -576,7 +740,7 @@ export function ShowcaseView({
                 <button
                   type="button"
                   onClick={() => onInspectFigure(fig)}
-                  className="w-full aspect-video rounded-xl overflow-hidden border border-[#E2E3DF] bg-[#181A1A] block cursor-zoom-in"
+                  className="w-full aspect-video rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-slate-800 bg-[#181A1A] block cursor-zoom-in"
                 >
                   <img
                     src={fig.src}
@@ -587,25 +751,30 @@ export function ShowcaseView({
                     } transition-transform duration-300 group-hover:scale-[1.015]`}
                   />
                 </button>
-                <p className="text-sm font-medium text-[#3A3D3B] mt-2.5 min-h-[24px]">{fig.caption}</p>
+                <p className="text-sm font-medium text-[#334155] dark:text-slate-300 mt-2.5 min-h-[24px]">
+                  {fig.caption}
+                </p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Section 4: Product Design & Rendering */}
-      <section id="product-design" className="max-w-[1280px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
+      {/* Section 5: Product Design & Rendering */}
+      <section
+        id="product-design"
+        className="max-w-[1200px] mx-auto px-6 lg:px-10 py-16 lg:py-20 scroll-mt-16"
+      >
         <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
           <div className="max-w-2xl">
-            <h2 className="font-display text-3xl font-bold tracking-tight text-[#202120]">
-              <span className="text-[#3A6B6E] mr-2.5">04.</span>
+            <h2 className="font-display text-3xl font-bold tracking-tight text-[#0F172A] dark:text-white">
+              <span className="text-[#0D9488] dark:text-[#2DD4BF] mr-2.5">04.</span>
               {productDesignProject.title}
             </h2>
             <div className="mt-2">
               <UnboxedMeta items={productDesignProject.disciplines} />
             </div>
-            <p className="text-[15px] text-[#4B4E4C] leading-relaxed mt-3 text-justify">
+            <p className="text-[15px] text-[#475569] dark:text-slate-300 leading-relaxed mt-3 text-justify">
               {productDesignProject.description}
             </p>
           </div>
@@ -613,7 +782,7 @@ export function ShowcaseView({
             <button
               type="button"
               onClick={() => onEditSection('product-design')}
-              className="text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              className="text-xs font-semibold text-[#0D9488] dark:text-[#2DD4BF] hover:opacity-80 inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
             >
               <Pencil className="w-3.5 h-3.5" />
               Edit Gallery
@@ -627,7 +796,7 @@ export function ShowcaseView({
               <button
                 type="button"
                 onClick={() => onInspectFigure(fig)}
-                className="group w-full aspect-[3/2] rounded-xl overflow-hidden border border-[#E2E3DF] block cursor-zoom-in"
+                className="group w-full aspect-[3/2] rounded-xl overflow-hidden border border-[#E2E8F0] dark:border-slate-800 block cursor-zoom-in"
                 style={{ backgroundColor: fig.bg || '#1A1A1A' }}
               >
                 <img
@@ -637,97 +806,103 @@ export function ShowcaseView({
                   className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
                 />
               </button>
-              <p className="text-xs font-medium text-[#4B4E4C] mt-2 min-h-[20px]">{fig.caption}</p>
+              <p className="text-xs font-medium text-[#475569] dark:text-slate-400 mt-2 min-h-[20px]">
+                {fig.caption}
+              </p>
             </div>
           ))}
         </div>
       </section>
 
-      {/* Section 5: Background, Credentials & Contact */}
-      <section id="credentials" className="bg-white border-t border-[#E2E3DF]">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
+      {/* Section 6: Experience & Skills */}
+      <section
+        id="credentials"
+        className="bg-white dark:bg-[#0F172A] border-t border-[#E2E8F0] dark:border-slate-800/80 transition-colors duration-200"
+      >
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-16 lg:py-20">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
             {/* Experience & Education */}
-            <div className="lg:col-span-6 space-y-10">
-              <div>
-                <h2 className="font-display text-2xl font-bold text-[#202120]">
-                  <span className="text-[#3A6B6E] mr-2">05.</span>
-                  Education &amp; Experience
-                </h2>
+            <div id="experience" className="lg:col-span-6 scroll-mt-24">
+              <h2 className="font-display text-2xl font-bold text-[#0F172A] dark:text-white">
+                Education &amp; Experience
+              </h2>
 
-                <div className="mt-5 rounded-xl bg-[#F6F6F4] border border-[#E2E3DF] divide-y divide-[#E2E3DF]">
-                  {(data.education && data.education.length > 0
-                    ? data.education
-                    : [
-                        {
-                          id: 'edu-default',
-                          institution: 'Rajshahi University of Engineering & Technology (RUET)',
-                          degree: profile.degree,
-                          period: profile.graduationWindow,
-                        },
-                      ]
-                  ).map((edu) => (
-                    <div key={edu.id} className="p-4 sm:p-5 flex items-start justify-between gap-4">
-                      <div>
-                        <div className="font-semibold text-[#202120] text-[15px]">
-                          {edu.institution}
-                        </div>
-                        <div className="text-sm text-[#4B4E4C] mt-0.5">{edu.degree}</div>
+              <div className="mt-5 rounded-xl bg-[#F8FAFC] dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 divide-y divide-[#E2E8F0] dark:divide-slate-800">
+                {(data.education && data.education.length > 0
+                  ? data.education
+                  : [
+                      {
+                        id: 'edu-default',
+                        institution: 'Rajshahi University of Engineering & Technology (RUET)',
+                        degree: profile.degree,
+                        period: profile.graduationWindow,
+                      },
+                    ]
+                ).map((edu) => (
+                  <div key={edu.id} className="p-4 sm:p-5 flex items-start justify-between gap-4">
+                    <div>
+                      <div className="font-semibold text-[#0F172A] dark:text-white text-[15px]">
+                        {edu.institution}
                       </div>
-                      <div className="font-mono tabular-nums text-xs text-[#6B6E6C] whitespace-nowrap pt-0.5">
-                        {edu.period}
+                      <div className="text-sm text-[#475569] dark:text-slate-300 mt-0.5">
+                        {edu.degree}
                       </div>
                     </div>
-                  ))}
-                </div>
+                    <div className="font-mono tabular-nums text-xs text-[#64748B] dark:text-slate-400 whitespace-nowrap pt-0.5">
+                      {edu.period}
+                    </div>
+                  </div>
+                ))}
+              </div>
 
-                <div className="mt-4 divide-y divide-[#E2E3DF]">
-                  {experience.map((exp) => (
-                    <div key={exp.id} className="py-4 flex items-start justify-between gap-4">
-                      <div>
-                        <div className="font-semibold text-[#202120] text-[15px]">
-                          {exp.role}
-                          {exp.current && (
-                            <span className="text-[#3A6B6E] font-medium text-xs ml-2">
-                              · Present
-                            </span>
-                          )}
-                        </div>
-                        <div className="text-sm font-medium text-[#5A5D5B] mt-0.5">
-                          {exp.organization}
-                        </div>
-                        {exp.summary && (
-                          <p className="text-xs text-[#6B6E6C] mt-1.5 leading-relaxed text-justify">
-                            {exp.summary}
-                          </p>
+              <div className="mt-4 divide-y divide-[#E2E8F0] dark:divide-slate-800">
+                {experience.map((exp) => (
+                  <div key={exp.id} className="py-4 flex items-start justify-between gap-4">
+                    <div>
+                      <div className="font-semibold text-[#0F172A] dark:text-white text-[15px]">
+                        {exp.role}
+                        {exp.current && (
+                          <span className="text-[#0D9488] dark:text-[#2DD4BF] font-medium text-xs ml-2">
+                            · Present
+                          </span>
                         )}
                       </div>
-                      <div className="font-mono tabular-nums text-xs text-[#6B6E6C] whitespace-nowrap pt-0.5 shrink-0">
-                        {exp.period}
+                      <div className="text-sm font-medium text-[#475569] dark:text-slate-300 mt-0.5">
+                        {exp.organization}
                       </div>
+                      {exp.summary && (
+                        <p className="text-xs text-[#64748B] dark:text-slate-400 mt-1.5 leading-relaxed text-justify">
+                          {exp.summary}
+                        </p>
+                      )}
                     </div>
-                  ))}
-                </div>
+                    <div className="font-mono tabular-nums text-xs text-[#64748B] dark:text-slate-400 whitespace-nowrap pt-0.5 shrink-0">
+                      {exp.period}
+                    </div>
+                  </div>
+                ))}
               </div>
             </div>
 
             {/* Technical Skills, Software & Certifications */}
-            <div className="lg:col-span-6 space-y-8">
+            <div id="skills" className="lg:col-span-6 space-y-8 scroll-mt-24">
               {credentials.skills && credentials.skills.length > 0 && (
                 <div>
-                  <h3 className="font-display text-xl font-bold text-[#202120]">
+                  <h3 className="font-display text-xl font-bold text-[#0F172A] dark:text-white">
                     Technical Skills &amp; Capabilities
                   </h3>
-                  <div className="mt-3 divide-y divide-[#E2E3DF] border-y border-[#E2E3DF]">
+                  <div className="mt-3 divide-y divide-[#E2E8F0] dark:divide-slate-800 border-y border-[#E2E8F0] dark:border-slate-800">
                     {credentials.skills.map((sk) => (
                       <div
                         key={sk.id}
                         className="py-3 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-4 items-baseline"
                       >
-                        <div className="sm:col-span-5 text-sm font-semibold text-[#3A6B6E]">
+                        <div className="sm:col-span-5 text-sm font-semibold text-[#0D9488] dark:text-[#2DD4BF]">
                           {sk.category}
                         </div>
-                        <div className="sm:col-span-7 text-sm text-[#202120]">{sk.details}</div>
+                        <div className="sm:col-span-7 text-sm text-[#0F172A] dark:text-slate-200">
+                          {sk.details}
+                        </div>
                       </div>
                     ))}
                   </div>
@@ -735,14 +910,14 @@ export function ShowcaseView({
               )}
 
               <div>
-                <h3 className="font-display text-xl font-bold text-[#202120]">
+                <h3 className="font-display text-xl font-bold text-[#0F172A] dark:text-white">
                   Software &amp; Engineering Tools
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 mt-4">
                   {credentials.tools.map((tool, i) => (
                     <div
                       key={`${tool}-${i}`}
-                      className="rounded-lg bg-[#F6F6F4] border border-[#E2E3DF] px-4 py-3 text-sm font-semibold text-[#202120] text-center"
+                      className="rounded-lg bg-[#F8FAFC] dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 px-4 py-3 text-sm font-semibold text-[#0F172A] dark:text-slate-100 text-center"
                     >
                       {tool}
                     </div>
@@ -751,21 +926,25 @@ export function ShowcaseView({
               </div>
 
               <div>
-                <h3 className="font-display text-xl font-bold text-[#202120]">
+                <h3 className="font-display text-xl font-bold text-[#0F172A] dark:text-white">
                   Certifications &amp; Courses
                 </h3>
-                <div className="mt-3 divide-y divide-[#E2E3DF]">
+                <div className="mt-3 divide-y divide-[#E2E8F0] dark:divide-slate-800">
                   {credentials.certifications.map((cert) => (
                     <div
                       key={cert.id}
                       className="py-3.5 flex items-baseline justify-between gap-4"
                     >
                       <div>
-                        <div className="text-sm font-semibold text-[#202120]">{cert.name}</div>
-                        <div className="text-xs text-[#6B6E6C] mt-0.5">{cert.issuer}</div>
+                        <div className="text-sm font-semibold text-[#0F172A] dark:text-slate-100">
+                          {cert.name}
+                        </div>
+                        <div className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
+                          {cert.issuer}
+                        </div>
                       </div>
                       {cert.date && (
-                        <div className="font-mono tabular-nums text-xs text-[#6B6E6C] whitespace-nowrap">
+                        <div className="font-mono tabular-nums text-xs text-[#64748B] dark:text-slate-400 whitespace-nowrap">
                           {cert.date}
                         </div>
                       )}
@@ -779,16 +958,19 @@ export function ShowcaseView({
       </section>
 
       {/* Footer Contact Band */}
-      <footer id="contact" className="bg-[#242626] text-white border-t border-white/10">
-        <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-14">
+      <footer
+        id="contact"
+        className="bg-[#0F172A] dark:bg-[#060A14] text-white border-t border-slate-800 scroll-mt-16"
+      >
+        <div className="max-w-[1200px] mx-auto px-6 lg:px-10 py-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8">
               <h2 className="font-display text-2xl sm:text-3xl font-bold text-white">
                 Let&apos;s Connect
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 text-sm text-[#D5D8D6]">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6 text-sm text-slate-300">
                 <div className="flex items-center gap-2.5">
-                  <Mail className="w-4 h-4 text-[#8CC0C3] shrink-0" />
+                  <Mail className="w-4 h-4 text-[#2DD4BF] shrink-0" />
                   {profile.email ? (
                     <a
                       href={`mailto:${profile.email}`}
@@ -801,7 +983,7 @@ export function ShowcaseView({
                   )}
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <Phone className="w-4 h-4 text-[#8CC0C3] shrink-0" />
+                  <Phone className="w-4 h-4 text-[#2DD4BF] shrink-0" />
                   {profile.phone ? (
                     <a
                       href={`tel:${profile.phone.replace(/\s+/g, '')}`}
@@ -814,7 +996,7 @@ export function ShowcaseView({
                   )}
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <ExternalLink className="w-4 h-4 text-[#8CC0C3] shrink-0" />
+                  <ExternalLink className="w-4 h-4 text-[#2DD4BF] shrink-0" />
                   <a
                     href={
                       profile.linkedin.startsWith('http')
@@ -829,26 +1011,24 @@ export function ShowcaseView({
                   </a>
                 </div>
                 <div className="flex items-center gap-2.5">
-                  <MapPin className="w-4 h-4 text-[#8CC0C3] shrink-0" />
+                  <MapPin className="w-4 h-4 text-[#2DD4BF] shrink-0" />
                   <span>{profile.location}</span>
                 </div>
               </div>
 
               {data.referenceLinks && data.referenceLinks.length > 0 && (
-                <div className="mt-6 pt-5 border-t border-white/10 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
-                  <span className="text-[#8CC0C3] font-semibold">
-                    Profiles:
-                  </span>
+                <div className="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center gap-x-6 gap-y-2 text-sm">
+                  <span className="text-[#2DD4BF] font-semibold">Profiles:</span>
                   {data.referenceLinks.map((ref) => (
                     <a
                       key={ref.id}
                       href={ref.url.startsWith('http') ? ref.url : `https://${ref.url}`}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[#D5D8D6] hover:text-white inline-flex items-center gap-1 underline-offset-4 hover:underline"
+                      className="text-slate-300 hover:text-white inline-flex items-center gap-1 underline-offset-4 hover:underline"
                     >
                       {ref.label}
-                      <ArrowUpRight className="w-3 h-3 text-[#8CC0C3]" />
+                      <ArrowUpRight className="w-3 h-3 text-[#2DD4BF]" />
                     </a>
                   ))}
                 </div>
@@ -861,11 +1041,11 @@ export function ShowcaseView({
                   customImage={profile.customQrImage}
                   size={120}
                 />
-                <span className="text-xs text-[#9CA3A0]">Scan digital profile</span>
+                <span className="text-xs text-slate-400">Scan digital profile</span>
               </div>
             </div>
           </div>
-          <div className="mt-10 pt-6 border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs text-[#8D9491]">
+          <div className="mt-10 pt-6 border-t border-slate-800 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-400">
             <span>
               {profile.fullName || profile.name} · {profile.institution}
             </span>

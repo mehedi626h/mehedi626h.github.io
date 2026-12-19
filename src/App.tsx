@@ -5,8 +5,10 @@ import {
   FileText,
   FileUp,
   LayoutGrid,
+  Moon,
   Pencil,
   Printer,
+  Sun,
 } from 'lucide-react';
 import { RenderA4Page } from './components/A4Pages';
 import { A4SheetsView } from './components/A4SheetsView';
@@ -19,12 +21,39 @@ import { FigureItem, PageId, ParsedPdfCandidate, PortfolioData } from './types/p
 import { exportPortfolioJson, exportPortfolioToPdf } from './utils/pdfExport';
 
 const STORAGE_KEY = 'mehedi_engineering_portfolio_v2';
+const THEME_KEY = 'mehedi_theme';
 
 const IS_PUBLIC_SITE =
   import.meta.env.VITE_PUBLIC_SHOWCASE === 'true' ||
   (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io'));
 
 type WorkspaceMode = 'showcase' | 'a4' | 'edit';
+
+function compressPortraitFile(file: File, maxSize = 800): Promise<string> {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxSize / Math.max(img.width, img.height));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.width * scale));
+        canvas.height = Math.max(1, Math.round(img.height * scale));
+        const ctx = canvas.getContext('2d');
+        if (!ctx) {
+          resolve(reader.result as string);
+          return;
+        }
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.88));
+      };
+      img.onerror = reject;
+      img.src = reader.result as string;
+    };
+    reader.onerror = reject;
+    reader.readAsDataURL(file);
+  });
+}
 
 function stripEmDashes<T>(value: T): T {
   if (typeof value === 'string') {
@@ -222,6 +251,45 @@ export default function App() {
 
   const exportContainerRef = useRef<HTMLDivElement | null>(null);
   const [stagingPdfExport, setStagingPdfExport] = useState(false);
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(THEME_KEY) === 'dark';
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (darkMode) root.classList.add('dark');
+    else root.classList.remove('dark');
+    try {
+      localStorage.setItem(THEME_KEY, darkMode ? 'dark' : 'light');
+    } catch {
+      // Ignore storage errors
+    }
+  }, [darkMode]);
+
+  const handleUploadProfilePhoto = async (file: File) => {
+    try {
+      const dataUrl = await compressPortraitFile(file);
+      setData((prev) => ({
+        ...prev,
+        profile: { ...prev.profile, photoUrl: dataUrl },
+      }));
+      setNotice('Updated profile photo.');
+    } catch {
+      setNotice('Could not read the selected image file.');
+    }
+  };
+
+  const handleRemoveProfilePhoto = () => {
+    setData((prev) => ({
+      ...prev,
+      profile: { ...prev.profile, photoUrl: '' },
+    }));
+    setNotice('Removed profile photo.');
+  };
 
   useEffect(() => {
     if (IS_PUBLIC_SITE) return;
@@ -342,31 +410,31 @@ export default function App() {
 
   return (
     <>
-      <div className="min-h-screen flex flex-col bg-[#F6F6F4] text-[#202120] no-print">
-        {/* Top Bar Contract: 3 zones separated by gap-8 */}
-        <header className="sticky top-0 z-30 bg-white/95 backdrop-blur-sm border-b border-[#E2E3DF]">
-          <div className="max-w-[1440px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-8">
+      <div className="min-h-screen flex flex-col bg-[#F7F9FB] dark:bg-[#0B1120] text-[#0F172A] dark:text-[#F1F5F9] transition-colors duration-200 no-print">
+        {/* Top Bar */}
+        <header className="sticky top-0 z-30 bg-white/95 dark:bg-[#0B1120]/95 backdrop-blur-sm border-b border-[#E2E8F0] dark:border-slate-800/80 transition-colors duration-200">
+          <div className="max-w-[1280px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-6">
             <a
               href="#overview"
               onClick={(e) => {
                 e.preventDefault();
                 handleNavJump('overview');
               }}
-              className="font-display text-lg font-bold tracking-tight text-[#202120] whitespace-nowrap shrink-0"
+              className="font-display text-lg font-extrabold tracking-tight text-[#0F172A] dark:text-white whitespace-nowrap shrink-0"
             >
-              {data.profile.fullName || data.profile.name}
+              Mehedi
             </a>
 
-            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#5A5D5B]">
+            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#475569] dark:text-slate-300">
               <a
-                href="#overview"
+                href="#about"
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavJump('overview');
+                  handleNavJump('about');
                 }}
-                className="hover:text-[#202120] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
-                Overview
+                About
               </a>
               <a
                 href="#projects"
@@ -374,60 +442,68 @@ export default function App() {
                   e.preventDefault();
                   handleNavJump('projects');
                 }}
-                className="hover:text-[#202120] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
                 Projects
               </a>
               <a
-                href="#simulations"
+                href="#experience"
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavJump('simulations');
+                  handleNavJump('experience');
                 }}
-                className="hover:text-[#202120] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
-                Simulations
+                Experience
               </a>
               <a
-                href="#product-design"
+                href="#skills"
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavJump('product-design');
+                  handleNavJump('skills');
                 }}
-                className="hover:text-[#202120] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
-                Product Design
+                Skills
               </a>
               <a
-                href="#credentials"
+                href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
-                  handleNavJump('credentials');
+                  handleNavJump('contact');
                 }}
-                className="hover:text-[#202120] hover:underline underline-offset-4 transition-colors whitespace-nowrap shrink-0"
+                className="hover:text-[#0F172A] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
               >
-                Credentials
+                Contact
               </a>
             </nav>
 
-            <div className="flex items-center shrink-0">
-              {IS_PUBLIC_SITE ? (
-                <a
-                  href="#contact"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavJump('contact');
-                  }}
-                  className="px-4 py-2 rounded-lg bg-[#3A6B6E] hover:bg-[#2F595C] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
-                >
-                  Contact
-                </a>
-              ) : (
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setDarkMode((prev) => !prev)}
+                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="h-9 px-3.5 rounded-lg bg-white dark:bg-slate-900 border border-[#CBD5E1] dark:border-slate-700 hover:bg-[#F8FAFC] dark:hover:bg-slate-800 text-xs font-semibold text-[#0F172A] dark:text-slate-100 inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              >
+                {darkMode ? (
+                  <>
+                    <Sun className="w-3.5 h-3.5 text-amber-400" />
+                    <span>Light</span>
+                  </>
+                ) : (
+                  <>
+                    <Moon className="w-3.5 h-3.5 text-[#0F766E]" />
+                    <span>Dark</span>
+                  </>
+                )}
+              </button>
+
+              {!IS_PUBLIC_SITE && (
                 <button
                   type="button"
                   onClick={handleDownloadPdf}
                   disabled={stagingPdfExport}
-                  className="px-4 py-2 rounded-lg bg-[#3A6B6E] hover:bg-[#2F595C] disabled:opacity-60 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
+                  className="px-4 py-2 rounded-lg bg-[#0D9488] hover:bg-[#0F766E] disabled:opacity-60 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
                   {exportProgress ? 'Exporting...' : 'Download PDF'}
@@ -532,6 +608,9 @@ export default function App() {
                 setMode('edit');
               }}
               publicMode={IS_PUBLIC_SITE}
+              darkMode={darkMode}
+              onUploadPhoto={handleUploadProfilePhoto}
+              onRemovePhoto={handleRemoveProfilePhoto}
             />
           )}
 
