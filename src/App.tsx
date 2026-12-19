@@ -78,6 +78,9 @@ function loadInitialPortfolio(): PortfolioData {
     if (!raw) return DEFAULT_PORTFOLIO;
     const parsed = JSON.parse(raw) as PortfolioData;
     if (parsed && parsed.profile && Array.isArray(parsed.pages)) {
+      if (!parsed.profile.photoUrl) {
+        parsed.profile.photoUrl = DEFAULT_PORTFOLIO.profile.photoUrl;
+      }
       if (parsed.vesaProject?.sectionLabel === '02 — Project 01' || parsed.vesaProject?.sectionLabel === '01 — Featured Project') {
         parsed.vesaProject.sectionLabel = DEFAULT_PORTFOLIO.vesaProject.sectionLabel;
       }

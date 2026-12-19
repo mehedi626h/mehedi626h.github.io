@@ -44,7 +44,7 @@ export const DEFAULT_PORTFOLIO: PortfolioData = {
     kicker: 'Engineering & Design Portfolio',
     headline: 'Mechanical Designer · Materials Science & Engineering',
     subheadline: 'FEA & Topology Optimization · CAD Modeling · Reverse Engineering · DFM',
-    photoUrl: '',
+    photoUrl: '/assets/aistudio/Md._Mehedi_Hasan__MSE_23__74b125b5.jpg',
     email: 'mh2321376@gmail.com',
     phone: '+8801720574579',
     linkedin: 'linkedin.com/in/mehedi-hasan-812032324',

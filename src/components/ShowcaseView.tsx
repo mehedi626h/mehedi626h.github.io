@@ -253,7 +253,7 @@ export function ShowcaseView({
                         ? 'Click to change profile picture'
                         : 'Click to upload circular profile picture'
                     }
-                    className="group relative w-[195px] h-[195px] sm:w-[205px] sm:h-[205px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px] rounded-full border-2 border-[#0D9488] dark:border-teal-400 overflow-hidden flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-[1.01] block bg-[#F1F5F7] dark:bg-slate-900"
+                    className="group relative w-[195px] h-[195px] sm:w-[205px] sm:h-[205px] md:w-[240px] md:h-[240px] lg:w-[280px] lg:h-[280px] rounded-full border-2 border-[#0D9488] dark:border-teal-400 overflow-hidden flex items-center justify-center cursor-pointer transition-transform duration-300 hover:scale-[1.01] bg-[#F1F5F7] dark:bg-slate-900"
                   >
                     <input
                       type="file"
@@ -267,7 +267,7 @@ export function ShowcaseView({
                           src={profile.photoUrl}
                           alt={profile.fullName || profile.name}
                           referrerPolicy="no-referrer"
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-cover object-[50%_18%]"
                         />
                         <div className="absolute inset-0 bg-slate-950/45 opacity-0 group-hover:opacity-100 transition-opacity flex flex-col items-center justify-center gap-1.5 text-white">
                           <Camera className="w-5 h-5" />
@@ -321,7 +321,7 @@ export function ShowcaseView({
                         src={profile.photoUrl}
                         alt={profile.fullName || profile.name}
                         referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
+                        className="w-full h-full object-cover object-[50%_18%]"
                       />
                     ) : (
                       <div className="w-full h-full portrait-grid-bg flex flex-col items-center justify-center gap-1.5 md:gap-2.5 px-4 text-center select-none">
