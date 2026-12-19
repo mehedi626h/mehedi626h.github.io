@@ -8,6 +8,7 @@ interface ShowcaseViewProps {
   onInspectFigure: (figure: FigureItem) => void;
   onSwitchToA4: () => void;
   onEditSection: (tab: PageId) => void;
+  publicMode?: boolean;
 }
 
 function UnboxedMeta({ items }: { items: string[] }) {
@@ -28,6 +29,7 @@ export function ShowcaseView({
   onInspectFigure,
   onSwitchToA4,
   onEditSection,
+  publicMode = false,
 }: ShowcaseViewProps) {
   const {
     profile,
@@ -111,22 +113,34 @@ export function ShowcaseView({
                   Explore Case Studies
                   <ArrowUpRight className="w-4 h-4" />
                 </a>
-                <button
-                  type="button"
-                  onClick={onSwitchToA4}
-                  className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
-                >
-                  <FileText className="w-4 h-4" />
-                  View A4 Print Sheets
-                </button>
-                <button
-                  type="button"
-                  onClick={() => onEditSection('cover')}
-                  className="px-4 py-2.5 rounded-lg text-[#B5BCBA] hover:text-white hover:bg-white/5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Pencil className="w-3.5 h-3.5" />
-                  Edit Profile
-                </button>
+                {publicMode ? (
+                  <a
+                    href="#contact"
+                    className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2"
+                  >
+                    <Mail className="w-4 h-4" />
+                    Contact
+                  </a>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      onClick={onSwitchToA4}
+                      className="px-5 py-2.5 rounded-lg bg-white/10 hover:bg-white/15 text-white text-sm font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
+                    >
+                      <FileText className="w-4 h-4" />
+                      View A4 Print Sheets
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => onEditSection('cover')}
+                      className="px-4 py-2.5 rounded-lg text-[#B5BCBA] hover:text-white hover:bg-white/5 text-sm font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 cursor-pointer"
+                    >
+                      <Pencil className="w-3.5 h-3.5" />
+                      Edit Profile
+                    </button>
+                  </>
+                )}
               </div>
             </div>
 
@@ -202,14 +216,16 @@ export function ShowcaseView({
               Featured Engineering Case Studies
             </h2>
           </div>
-          <button
-            type="button"
-            onClick={() => onEditSection('vesa')}
-            className="text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-          >
-            <Pencil className="w-3.5 h-3.5" />
-            Edit Case Studies
-          </button>
+          {!publicMode && (
+            <button
+              type="button"
+              onClick={() => onEditSection('vesa')}
+              className="text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            >
+              <Pencil className="w-3.5 h-3.5" />
+              Edit Case Studies
+            </button>
+          )}
         </div>
 
         {/* Project 1: VESA Topology Optimization */}
@@ -370,14 +386,16 @@ export function ShowcaseView({
                 </div>
               )}
 
-              <button
-                type="button"
-                onClick={() => onEditSection('fsae')}
-                className="mt-5 text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer"
-              >
-                <Pencil className="w-3.5 h-3.5" />
-                Edit FSAE Entry
-              </button>
+              {!publicMode && (
+                <button
+                  type="button"
+                  onClick={() => onEditSection('fsae')}
+                  className="mt-5 text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer"
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                  Edit FSAE Entry
+                </button>
+              )}
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -540,14 +558,16 @@ export function ShowcaseView({
                 {simulationsProject.description}
               </p>
             </div>
-            <button
-              type="button"
-              onClick={() => onEditSection('simulations')}
-              className="text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-            >
-              <Pencil className="w-3.5 h-3.5" />
-              Edit Simulations
-            </button>
+            {!publicMode && (
+              <button
+                type="button"
+                onClick={() => onEditSection('simulations')}
+                className="text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+              >
+                <Pencil className="w-3.5 h-3.5" />
+                Edit Simulations
+              </button>
+            )}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -589,14 +609,16 @@ export function ShowcaseView({
               {productDesignProject.description}
             </p>
           </div>
-          <button
-            type="button"
-            onClick={() => onEditSection('product-design')}
-            className="text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
-          >
-            <Pencil className="w-3.5 h-3.5" />
-            Edit Gallery
-          </button>
+          {!publicMode && (
+            <button
+              type="button"
+              onClick={() => onEditSection('product-design')}
+              className="text-xs font-semibold text-[#3A6B6E] hover:text-[#284D4F] inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+            >
+              <Pencil className="w-3.5 h-3.5" />
+              Edit Gallery
+            </button>
+          )}
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -757,7 +779,7 @@ export function ShowcaseView({
       </section>
 
       {/* Footer Contact Band */}
-      <footer className="bg-[#242626] text-white border-t border-white/10">
+      <footer id="contact" className="bg-[#242626] text-white border-t border-white/10">
         <div className="max-w-[1280px] mx-auto px-6 lg:px-10 py-14">
           <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
             <div className="md:col-span-8">
@@ -847,7 +869,9 @@ export function ShowcaseView({
             <span>
               {profile.fullName || profile.name} · {profile.institution}
             </span>
-            <span>Ready for A4 multi-page PDF export &amp; PDF import</span>
+            <span>
+              {publicMode ? profile.location : 'Ready for A4 multi-page PDF export & PDF import'}
+            </span>
           </div>
         </div>
       </footer>

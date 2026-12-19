@@ -20,6 +20,10 @@ import { exportPortfolioJson, exportPortfolioToPdf } from './utils/pdfExport';
 
 const STORAGE_KEY = 'mehedi_engineering_portfolio_v2';
 
+const IS_PUBLIC_SITE =
+  import.meta.env.VITE_PUBLIC_SHOWCASE === 'true' ||
+  (typeof window !== 'undefined' && window.location.hostname.endsWith('.github.io'));
+
 type WorkspaceMode = 'showcase' | 'a4' | 'edit';
 
 function stripEmDashes<T>(value: T): T {
@@ -206,7 +210,9 @@ function loadInitialPortfolio(): PortfolioData {
 }
 
 export default function App() {
-  const [data, setData] = useState<PortfolioData>(loadInitialPortfolio);
+  const [data, setData] = useState<PortfolioData>(() =>
+    IS_PUBLIC_SITE ? DEFAULT_PORTFOLIO : loadInitialPortfolio(),
+  );
   const [mode, setMode] = useState<WorkspaceMode>('showcase');
   const [editTab, setEditTab] = useState<PageId | 'order'>('cover');
   const [lightboxFigure, setLightboxFigure] = useState<FigureItem | null>(null);
@@ -218,6 +224,7 @@ export default function App() {
   const [stagingPdfExport, setStagingPdfExport] = useState(false);
 
   useEffect(() => {
+    if (IS_PUBLIC_SITE) return;
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
     } catch {
@@ -404,92 +411,107 @@ export default function App() {
             </nav>
 
             <div className="flex items-center shrink-0">
-              <button
-                type="button"
-                onClick={handleDownloadPdf}
-                disabled={stagingPdfExport}
-                className="px-4 py-2 rounded-lg bg-[#3A6B6E] hover:bg-[#2F595C] disabled:opacity-60 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5" />
-                {exportProgress ? 'Exporting...' : 'Download PDF'}
-              </button>
+              {IS_PUBLIC_SITE ? (
+                <a
+                  href="#contact"
+                  onClick={(e) => {
+                    e.preventDefault();
+                    handleNavJump('contact');
+                  }}
+                  className="px-4 py-2 rounded-lg bg-[#3A6B6E] hover:bg-[#2F595C] text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0"
+                >
+                  Contact
+                </a>
+              ) : (
+                <button
+                  type="button"
+                  onClick={handleDownloadPdf}
+                  disabled={stagingPdfExport}
+                  className="px-4 py-2 rounded-lg bg-[#3A6B6E] hover:bg-[#2F595C] disabled:opacity-60 text-white text-xs font-semibold transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-2 cursor-pointer"
+                >
+                  <Download className="w-3.5 h-3.5" />
+                  {exportProgress ? 'Exporting...' : 'Download PDF'}
+                </button>
+              )}
             </div>
           </div>
         </header>
 
-        {/* Workspace Toolbar (Mode Switch + Import/Print/JSON) */}
-        <div className="bg-[#EFEFEA] border-b border-[#E2E3DF]">
-          <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-2.5 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex items-center gap-1 p-1 bg-[#E2E3DF] rounded-lg">
-              <button
-                type="button"
-                onClick={() => setMode('showcase')}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  mode === 'showcase'
-                    ? 'bg-white text-[#202120] shadow-sm'
-                    : 'text-[#5A5D5B] hover:text-[#202120]'
-                }`}
-              >
-                <LayoutGrid className="w-3.5 h-3.5" />
-                Web Showcase
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode('a4')}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  mode === 'a4'
-                    ? 'bg-white text-[#202120] shadow-sm'
-                    : 'text-[#5A5D5B] hover:text-[#202120]'
-                }`}
-              >
-                <FileText className="w-3.5 h-3.5" />
-                A4 Print Sheets ({visiblePages.length})
-              </button>
-              <button
-                type="button"
-                onClick={() => setMode('edit')}
-                className={`px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  mode === 'edit'
-                    ? 'bg-white text-[#202120] shadow-sm'
-                    : 'text-[#5A5D5B] hover:text-[#202120]'
-                }`}
-              >
-                <Pencil className="w-3.5 h-3.5" />
-                Edit Studio
-              </button>
-            </div>
+        {/* Workspace Toolbar (AI Studio only — hidden on live GitHub Pages site) */}
+        {!IS_PUBLIC_SITE && (
+          <div className="bg-[#EFEFEA] border-b border-[#E2E3DF]">
+            <div className="max-w-[1440px] mx-auto px-6 lg:px-10 py-2.5 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-1 p-1 bg-[#E2E3DF] rounded-lg">
+                <button
+                  type="button"
+                  onClick={() => setMode('showcase')}
+                  className={`px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    mode === 'showcase'
+                      ? 'bg-white text-[#202120] shadow-sm'
+                      : 'text-[#5A5D5B] hover:text-[#202120]'
+                  }`}
+                >
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  Web Showcase
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('a4')}
+                  className={`px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    mode === 'a4'
+                      ? 'bg-white text-[#202120] shadow-sm'
+                      : 'text-[#5A5D5B] hover:text-[#202120]'
+                  }`}
+                >
+                  <FileText className="w-3.5 h-3.5" />
+                  A4 Print Sheets ({visiblePages.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setMode('edit')}
+                  className={`px-3 py-1.5 rounded-md text-xs font-semibold inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    mode === 'edit'
+                      ? 'bg-white text-[#202120] shadow-sm'
+                      : 'text-[#5A5D5B] hover:text-[#202120]'
+                  }`}
+                >
+                  <Pencil className="w-3.5 h-3.5" />
+                  Edit Studio
+                </button>
+              </div>
 
-            <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setImportOpen(true)}
-                className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D6D1] hover:bg-[#F8F8F6] text-xs font-semibold text-[#202120] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <FileUp className="w-3.5 h-3.5 text-[#3A6B6E]" />
-                Import PDF / JSON
-              </button>
-              <button
-                type="button"
-                onClick={handlePrintVectorPdf}
-                className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D6D1] hover:bg-[#F8F8F6] text-xs font-semibold text-[#202120] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <Printer className="w-3.5 h-3.5 text-[#5A5D5B]" />
-                Print Vector PDF
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  exportPortfolioJson(data);
-                  setNotice('Exported portfolio JSON backup.');
-                }}
-                className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D6D1] hover:bg-[#F8F8F6] text-xs font-semibold text-[#202120] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
-              >
-                <FileJson className="w-3.5 h-3.5 text-[#5A5D5B]" />
-                Export JSON
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setImportOpen(true)}
+                  className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D6D1] hover:bg-[#F8F8F6] text-xs font-semibold text-[#202120] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <FileUp className="w-3.5 h-3.5 text-[#3A6B6E]" />
+                  Import PDF / JSON
+                </button>
+                <button
+                  type="button"
+                  onClick={handlePrintVectorPdf}
+                  className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D6D1] hover:bg-[#F8F8F6] text-xs font-semibold text-[#202120] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <Printer className="w-3.5 h-3.5 text-[#5A5D5B]" />
+                  Print Vector PDF
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    exportPortfolioJson(data);
+                    setNotice('Exported portfolio JSON backup.');
+                  }}
+                  className="px-3 py-1.5 rounded-lg bg-white border border-[#D4D6D1] hover:bg-[#F8F8F6] text-xs font-semibold text-[#202120] inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer"
+                >
+                  <FileJson className="w-3.5 h-3.5 text-[#5A5D5B]" />
+                  Export JSON
+                </button>
+              </div>
             </div>
           </div>
-        </div>
+        )}
 
         {/* Status Feedback Toast */}
         {(exportProgress || notice) && (
@@ -500,7 +522,7 @@ export default function App() {
 
         {/* Active Workspace View */}
         <main className="flex-1">
-          {mode === 'showcase' && (
+          {(IS_PUBLIC_SITE || mode === 'showcase') && (
             <ShowcaseView
               data={data}
               onInspectFigure={setLightboxFigure}
@@ -509,10 +531,11 @@ export default function App() {
                 setEditTab(tab);
                 setMode('edit');
               }}
+              publicMode={IS_PUBLIC_SITE}
             />
           )}
 
-          {mode === 'a4' && (
+          {!IS_PUBLIC_SITE && mode === 'a4' && (
             <A4SheetsView
               data={data}
               onTogglePageVisibility={(pageId) =>
@@ -534,7 +557,7 @@ export default function App() {
             />
           )}
 
-          {mode === 'edit' && (
+          {!IS_PUBLIC_SITE && mode === 'edit' && (
             <EditStudioView
               data={data}
               activeTab={editTab}
@@ -550,7 +573,7 @@ export default function App() {
       </div>
 
       {/* Off-screen staging area rendered only during direct PDF capture */}
-      {stagingPdfExport && (
+      {!IS_PUBLIC_SITE && stagingPdfExport && (
         <div
           ref={exportContainerRef}
           aria-hidden="true"
@@ -572,13 +595,15 @@ export default function App() {
       )}
 
       {/* Print-only Vector A4 Sheets for window.print() */}
-      <div className="print-only-container" aria-hidden="true">
-        {visiblePages.map((page) => (
-          <div key={page.id} className="print-sheet-wrapper">
-            <RenderA4Page data={data} pageId={page.id} />
-          </div>
-        ))}
-      </div>
+      {!IS_PUBLIC_SITE && (
+        <div className="print-only-container" aria-hidden="true">
+          {visiblePages.map((page) => (
+            <div key={page.id} className="print-sheet-wrapper">
+              <RenderA4Page data={data} pageId={page.id} />
+            </div>
+          ))}
+        </div>
+      )}
 
       <LightboxModal
         figure={lightboxFigure}
@@ -587,15 +612,17 @@ export default function App() {
         onSelect={setLightboxFigure}
       />
 
-      <ImportPdfModal
-        open={importOpen}
-        onClose={() => setImportOpen(false)}
-        onApplyParsedPdf={handleApplyParsedPdf}
-        onApplyFullRestore={(restored) => {
-          setData(restored);
-          setNotice('Restored full portfolio data from imported snapshot.');
-        }}
-      />
+      {!IS_PUBLIC_SITE && (
+        <ImportPdfModal
+          open={importOpen}
+          onClose={() => setImportOpen(false)}
+          onApplyParsedPdf={handleApplyParsedPdf}
+          onApplyFullRestore={(restored) => {
+            setData(restored);
+            setNotice('Restored full portfolio data from imported snapshot.');
+          }}
+        />
+      )}
     </>
   );
 }
