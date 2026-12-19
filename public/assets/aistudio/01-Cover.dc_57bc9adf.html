@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Cover &amp; About</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0; font-family: 'Inter', system-ui, sans-serif;}
+  .placeholder{
+    border: 2.5px dashed #9A9A9A;
+    background: repeating-linear-gradient(135deg, #DADADA 0 10px, #DADADA 10px 20px);
+    color: #6B6B6B;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    font-size: 15px; font-weight:600; letter-spacing:0.02em;
+    border-radius: 6px;
+  }
+  .placeholder-dark{
+    border: 2.5px dashed #9A9A9A;
+    background: repeating-linear-gradient(135deg, #1F4257 0 10px, #1F4257 10px 20px);
+    color: #C7C7C7;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    font-size: 14px; font-weight:600; letter-spacing:0.02em;
+    border-radius: 6px;
+  }
+  .exp-row{ display:flex; gap:16px; padding:13px 0; border-bottom:1px solid #3C3C3C; }
+  .exp-badge{ width:36px; height:36px; border-radius:8px; background:#3A6B6E; flex-shrink:0; }
+  .exp-role{ font-weight:700; color:#FFFFFF; font-size:16.5px; }
+  .exp-org{ color:#A8A8A8; font-size:14px; margin-top:3px; }
+  .exp-when{ color:#9A9A9A; font-size:13px; margin-top:3px; }
+  .contact-pill{ display:flex; align-items:center; gap:9px; background:#3C3C3C; border-radius:20px; padding:9px 16px 9px 8px; }
+  .contact-icon{ width:27px; height:27px; border-radius:50%; background:#3A6B6E; display:flex; align-items:center; justify-content:center; color:#FFFFFF; font-size:13px; font-weight:700; flex-shrink:0; }
+  .contact-text{ color:#E4E4E4; font-size:13px; }
+</style>
+</helmet>
+<div style="width:794px; height:1123px; box-sizing:border-box; background:#2E2E2E; position:relative; display:flex; flex-direction:column; overflow:hidden;">
+
+  <!-- Top accent bar -->
+  <div style="height:14px; width:100%; background:#3A6B6E;"></div>
+
+  <div style="flex:1; display:flex; flex-direction:column; padding:50px 64px 42px 64px; box-sizing:border-box; gap:26px;">
+
+    <!-- Header: headshot + name/title -->
+    <div style="display:flex; gap:30px; align-items:center;">
+      <div class="placeholder" style="width:118px; height:118px; border-radius:50%; flex-shrink:0;">
+        ADD PHOTO
+      </div>
+      <div style="flex:1;">
+        <div style="font-size:14px; letter-spacing:0.18em; text-transform:uppercase; color:#3A6B6E; font-weight:700; margin-bottom:8px;">
+          Engineering &amp; Design Portfolio
+        </div>
+        <h1 style="margin:0; font-size:50px; line-height:1.0; color:#FFFFFF; font-weight:700;">
+          Mehedi
+        </h1>
+        <div style="font-size:16px; color:#D4D4D4; margin-top:10px; font-weight:400;">
+          Mechanical / Materials Science Engineering Student<br>
+          FEA &amp; CFD Simulation · CAD Design · Applied Math
+        </div>
+      </div>
+    </div>
+
+    <!-- Contact row -->
+    <div style="display:flex; gap:14px; flex-wrap:wrap;">
+      <div class="contact-pill">
+        <div class="contact-icon">@</div>
+        <div class="contact-text">ADD YOUR EMAIL</div>
+      </div>
+      <div class="contact-pill">
+        <div class="contact-icon">☎</div>
+        <div class="contact-text">ADD YOUR PHONE NUMBER</div>
+      </div>
+      <div class="contact-pill">
+        <div class="contact-icon">in</div>
+        <div class="contact-text">linkedin.com/in/mehedi-hasan-812032324</div>
+      </div>
+    </div>
+
+    <!-- Info strip -->
+    <div style="display:flex; gap:40px; padding:16px 0; border-top:1px solid #4A4A4A; border-bottom:1px solid #4A4A4A;">
+      <div style="color:#A8A8A8; font-size:14.5px;">
+        <div style="color:#6B6B6B; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">Institution</div>
+        RUET, Bangladesh
+      </div>
+      <div style="color:#A8A8A8; font-size:14.5px;">
+        <div style="color:#6B6B6B; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">Location</div>
+        Rajshahi, Bangladesh
+      </div>
+      <div style="color:#A8A8A8; font-size:14.5px;">
+        <div style="color:#6B6B6B; font-size:12px; letter-spacing:0.08em; text-transform:uppercase; margin-bottom:4px;">Software</div>
+        SolidWorks · Fusion 360 · ANSYS
+      </div>
+    </div>
+
+    <!-- About -->
+    <div>
+      <h2 style="margin:0 0 11px 0; font-size:21px; color:#FFFFFF; font-weight:700;">About Me</h2>
+      <div class="placeholder-dark" style="height:92px;">
+        ADD YOUR BIO TEXT HERE<br>(3–4 sentences: who you are, what you do, what drives you)
+      </div>
+    </div>
+
+    <!-- Education -->
+    <div>
+      <h2 style="margin:0 0 12px 0; font-size:21px; color:#FFFFFF; font-weight:700;">Education</h2>
+      <div style="border-left:3px solid #3A6B6E; padding-left:18px;">
+        <div style="font-weight:700; color:#FFFFFF; font-size:17px;">Rajshahi University of Engineering &amp; Technology</div>
+        <div style="color:#A8A8A8; font-size:14.5px; margin-top:5px;">B.Sc. in Materials Science &amp; Engineering</div>
+        <div style="color:#9A9A9A; font-size:13px; margin-top:5px;">Oct 2024 – Jan 2030 (expected)</div>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div style="flex:1;">
+      <h2 style="margin:0 0 12px 0; font-size:21px; color:#FFFFFF; font-weight:700;">Experience</h2>
+      <div class="exp-row">
+        <div class="exp-badge"></div>
+        <div>
+          <div class="exp-role">Design Team Member <span style="color:#3A6B6E; font-weight:600; font-size:13.5px;">· Present</span></div>
+          <div class="exp-org">Team Crack Platoon, RUET</div>
+          <div class="exp-when">Nov 2026 – Present</div>
+        </div>
+      </div>
+      <div class="exp-row">
+        <div class="exp-badge"></div>
+        <div>
+          <div class="exp-role">Assistant Treasurer <span style="color:#3A6B6E; font-weight:600; font-size:13.5px;">· Present</span></div>
+          <div class="exp-org">SCADR, RUET</div>
+          <div class="exp-when">Jul 2025 – Present</div>
+        </div>
+      </div>
+      <div class="exp-row" style="border-bottom:none;">
+        <div class="exp-badge"></div>
+        <div>
+          <div class="exp-role">Mechanical Team Member</div>
+          <div class="exp-org">Team Ogrodoot — RUET Rover Team</div>
+          <div class="exp-when">Sep 2025 – Dec 2026</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

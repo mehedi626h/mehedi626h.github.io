@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Freelance Projects — Silicone Grip &amp; Logo Coins</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0; font-family: 'Inter', system-ui, sans-serif;}
+  .tag{ background:#DADADA; color:#6B6B6B; font-size:11px; font-weight:600; padding:4px 10px; border-radius:20px; }
+  .fig{ border-radius:6px; overflow:hidden; background:#DADADA; display:flex; align-items:center; justify-content:center; }
+  .fig img{ width:100%; height:100%; object-fit:contain; display:block; background:#F4F3EF; }
+  .fig-cover img{ object-fit:cover; }
+  .cap{ font-size:10.5px; color:#6B6B6B; margin-top:5px; text-align:center; }
+  .desc{ font-size:12.5px; line-height:1.5; color:#4A4A4A; background:#F4F3EF; border-radius:6px; padding:11px 14px; }
+  .proj-title{ font-size:20px; color:#2E2E2E; font-weight:700; line-height:1.2; margin:0; }
+  .proj-label{ font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:#3A6B6E; font-weight:700; margin-bottom:4px; }
+  .divider{ height:1px; background:#E4E4E4; margin:4px 0; }
+</style>
+</helmet>
+<div style="width:794px; height:1123px; box-sizing:border-box; background:#FFFFFF; padding:56px 68px 40px 68px; display:flex; flex-direction:column; gap:12px;">
+
+  <div style="margin-bottom:4px;">
+    <div style="font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#3A6B6E; font-weight:700;">04 — Freelance Work</div>
+    <h1 style="margin:4px 0 0 0; font-size:26px; color:#2E2E2E; font-weight:700;">Freelance Projects</h1>
+  </div>
+
+  <!-- PROJECT C: Magnetic Silicone Grip -->
+  <div>
+    <div class="proj-label">C — Remote Client (USA)</div>
+    <h2 class="proj-title">Custom Magnetic Silicone Grip</h2>
+    <div style="display:flex; gap:6px; margin-top:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <span class="tag">SolidWorks</span>
+      <span class="tag">Reverse Engineering</span>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:12px;">
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig fig-cover" style="height:150px; background:#1F4257;">
+        <img src="./assets/a435ad0b7a834148a36f8e3b75b24151.png" alt="Teal and white rendered CAD model of the two-part magnetic silicone grip">
+      </div>
+      <div class="cap">Final assembly render</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig" style="height:150px; background:#EFEEE7;">
+        <img src="./assets/3b180b25dce2f88e7d25fbc72bbaa47a.jpg" alt="Engineering drawing of the 1st and 2nd parts of the magnetic silicone grip with full dimensions">
+      </div>
+      <div class="cap">Manufacturing drawing</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig" style="height:150px;">
+        <img src="./assets/74d1f56c63995f9d2eba067cbff447c7.jpg" alt="Mesh and print-check views of the silicone grip pad showing surface topology and underside ribbing">
+      </div>
+      <div class="cap">Mesh / print-fit check</div>
+    </div>
+  </div>
+
+  <div class="desc">
+    Redesigned a custom magnetic silicone phone grip based on an existing commercial product. The two-part design — a rigid base plate with bolt and magnet mounting features, and a textured silicone grip pad — was modeled to the client's exact dimensions and bolt-hole pattern, then checked for manufacturability and 3D-print fit before handoff.
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROJECT D: Multi-Color Logo Coins -->
+  <div>
+    <div class="proj-label">D — Remote Client</div>
+    <h2 class="proj-title">Multi-Color 3D-Printable Logo Coins</h2>
+    <div style="display:flex; gap:6px; margin-top:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <span class="tag">SolidWorks</span>
+      <span class="tag">Multi-Material Printing</span>
+      <span class="tag">Bambu Lab AMS</span>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:12px;">
+    <div style="flex:1.1; display:flex; flex-direction:column;">
+      <div class="fig fig-cover" style="height:170px; background:#9A9A9A;">
+        <img src="./assets/8253e1754f8a1cdca05c7a461d0d280d.jpg" alt="Rendered set of multi-color 3D printed logo coins in red, black, white, and gray, split into separate color-layer parts">
+      </div>
+      <div class="cap">Rendered coin set — split by color layer</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig" style="height:170px; background:#1A1A1A;">
+        <img src="./assets/3e1b09b3d04787a6011b8de155bb571b.png" alt="Bambu Studio slicer screenshot showing the logo coin parts arranged on the print plate with separate filament colors assigned">
+      </div>
+      <div class="cap">Print prep — Bambu Studio, multi-filament plate</div>
+    </div>
+  </div>
+
+  <div class="desc">
+    Designed a set of multi-color, 3D-printable emblem coins, modeling each as separate interlocking color-layer parts (base, ring, and detail logo) toleranced for a clean friction fit, so the full set could be printed in one pass on a multi-material printer — prepared and sliced on a Bambu Lab A1 mini with its AMS system.
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

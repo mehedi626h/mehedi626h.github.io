@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Self-Learning — Simulation Studies</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0; font-family: 'Inter', system-ui, sans-serif;}
+  .tag{ background:#DADADA; color:#6B6B6B; font-size:11px; font-weight:600; padding:4px 10px; border-radius:20px; }
+  .fig{ border-radius:6px; overflow:hidden; background:#DADADA; display:flex; align-items:center; justify-content:center; }
+  .fig img{ width:100%; height:100%; object-fit:cover; display:block; background:#1A1A1A; }
+  .cap{ font-size:10.5px; color:#6B6B6B; margin-top:5px; text-align:center; }
+</style>
+</helmet>
+<div style="width:794px; height:1123px; box-sizing:border-box; background:#FFFFFF; padding:56px 68px 44px 68px; display:flex; flex-direction:column; gap:14px;">
+
+  <div>
+    <div style="font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#3A6B6E; font-weight:700; margin-bottom:8px;">05 — Self-Learning</div>
+    <h1 style="margin:0; font-size:28px; color:#2E2E2E; font-weight:700; line-height:1.15;">Simulation Studies — CFD, FEA &amp; Thermal</h1>
+    <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+      <span class="tag">Ansys Mechanical</span>
+      <span class="tag">SolidWorks Flow Simulation</span>
+      <span class="tag">Transient Thermal</span>
+      <span class="tag">Bolt Pretension</span>
+    </div>
+  </div>
+
+  <div style="font-size:12.5px; line-height:1.5; color:#4A4A4A; background:#F4F3EF; border-radius:6px; padding:12px 16px;">
+    Self-directed practice working across simulation domains beyond coursework — airflow, structural deformation, heat transfer, and contact/bolted-joint mechanics — to build a broader base before applying these tools to real design problems.
+  </div>
+
+  <!-- 2x2 grid of simulation screenshots -->
+  <div style="display:grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap:14px; flex:1;">
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/d605cb9ed65f54b6f0a7b3d164a16b1e.png" alt="SolidWorks Flow Simulation showing CFD velocity contours around an airfoil in a wind tunnel study">
+      </div>
+      <div class="cap">CFD — airfoil wind-tunnel study (SolidWorks Flow Simulation)</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/058a72cc771e819907fe628cd913a71e.png" alt="Ansys static structural total deformation contour plot on a curved bracket part">
+      </div>
+      <div class="cap">Static structural FEA — total deformation on a bracket part</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/39da8ab2d28420b5bf964264c4409ed1.png" alt="Ansys transient thermal analysis showing temperature distribution along a plate with heat flow applied">
+      </div>
+      <div class="cap">Transient thermal — temperature distribution along a plate</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/9d451c370b7881d621f39a461c02c78d.png" alt="Ansys static structural analysis of a clamp assembly with bolt pretension and contact, showing deformation contours">
+      </div>
+      <div class="cap">Static structural — bolted clamp assembly with bolt pretension &amp; contact</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

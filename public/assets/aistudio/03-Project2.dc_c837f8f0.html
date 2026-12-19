@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Freelance Projects</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0; font-family: 'Inter', system-ui, sans-serif;}
+  .tag{ background:#DADADA; color:#6B6B6B; font-size:11px; font-weight:600; padding:4px 10px; border-radius:20px; }
+  .fig{ border-radius:6px; overflow:hidden; background:#DADADA; display:flex; align-items:center; justify-content:center; }
+  .fig img{ width:100%; height:100%; object-fit:contain; display:block; background:#F4F3EF; }
+  .fig-cover img{ object-fit:cover; }
+  .cap{ font-size:10.5px; color:#6B6B6B; margin-top:5px; text-align:center; }
+  .desc{ font-size:12.5px; line-height:1.5; color:#4A4A4A; background:#F4F3EF; border-radius:6px; padding:11px 14px; }
+  .proj-title{ font-size:20px; color:#2E2E2E; font-weight:700; line-height:1.2; margin:0; }
+  .proj-label{ font-size:11.5px; letter-spacing:0.14em; text-transform:uppercase; color:#3A6B6E; font-weight:700; margin-bottom:4px; }
+  .divider{ height:1px; background:#E4E4E4; margin:4px 0; }
+</style>
+</helmet>
+<div style="width:794px; height:1123px; box-sizing:border-box; background:#FFFFFF; padding:56px 68px 40px 68px; display:flex; flex-direction:column; gap:12px;">
+
+  <div style="margin-bottom:4px;">
+    <div style="font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#3A6B6E; font-weight:700;">03 — Freelance Work</div>
+    <h1 style="margin:4px 0 0 0; font-size:26px; color:#2E2E2E; font-weight:700;">Freelance Projects</h1>
+  </div>
+
+  <!-- PROJECT A: InfraPipe NZ -->
+  <div>
+    <div class="proj-label">A — InfraPipe NZ (Auckland, New Zealand)</div>
+    <h2 class="proj-title">Manhole &amp; Pipe-Fitting Prototyping</h2>
+    <div style="display:flex; gap:6px; margin-top:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <span class="tag">SolidWorks</span>
+      <span class="tag">3D Print Prep</span>
+      <span class="tag">Remote Client</span>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:12px;">
+    <div style="flex:1.1; display:flex; flex-direction:column;">
+      <div class="fig fig-cover" style="height:150px;">
+        <img src="./assets/bcea39d695689dc81ef8ffc4be4fd273.jpg" alt="Rendered CAD model of the DN2500 manhole Y-bend fitting with INFRAPIPE branding">
+      </div>
+      <div class="cap">DN2500 Y-bend — Auckland Airport</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig" style="height:150px;">
+        <img src="./assets/abeb6c6b888e055965ffaff9c07526f4.png" alt="Engineering drawing of the Y-bend manhole fitting with dimensions, supplied by InfraPipe NZ">
+      </div>
+      <div class="cap">Client drawing, Rev D</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig" style="height:150px; background:#2E2E2E;">
+        <img src="./assets/c46d85e00e5a4a7166651584a4e404bd.jpg" alt="Black rendered prototype of a dual-pipe bracket assembly">
+      </div>
+      <div class="cap">Pipe bracket prototype</div>
+    </div>
+  </div>
+
+  <div class="desc">
+    Modeled large-diameter stormwater manhole and Y-bend fittings from client engineering drawings for the Auckland Airport site — pipe extrusions welded at specified angles, PE sheet flange bases, Naylor band-seal connections — then prepared as 3D-printable prototypes to validate geometry before manufacture.
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- PROJECT B: Reverse engineering a bike part -->
+  <div>
+    <div class="proj-label">B — Reverse Engineering</div>
+    <h2 class="proj-title">Bike Part Reconstruction from 3D Scan</h2>
+    <div style="display:flex; gap:6px; margin-top:8px; margin-bottom:10px; flex-wrap:wrap;">
+      <span class="tag">3D Scanning</span>
+      <span class="tag">SolidWorks</span>
+      <span class="tag">Meshmixer</span>
+      <span class="tag">FDM Printing</span>
+    </div>
+  </div>
+
+  <div style="display:flex; gap:12px;">
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig fig-cover" style="height:170px; background:#DADADA;">
+        <img src="./assets/e23e64ee3de73ca214e7b0543e7bcb01.jpg" alt="Photo of the original broken bike part on a workbench, used as the 3D scan reference">
+      </div>
+      <div class="cap">Original broken part — scan reference</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig" style="height:170px;">
+        <img src="./assets/f8b490a8cc451ffb2cb885d19b5e32b8.png" alt="SolidWorks reconstructed CAD model of the bike part shown in two views">
+      </div>
+      <div class="cap">Reconstructed CAD model</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig" style="height:170px; background:#2E2E2E;">
+        <img src="./assets/a771bed8ff2d1062f93cdc09f58d3ff0.png" alt="Meshmixer screenshot preparing the reconstructed part for 3D printing on a Makerbot Replicator 2">
+      </div>
+      <div class="cap">Print prep — Meshmixer</div>
+    </div>
+  </div>
+
+  <div class="desc">
+    Reverse-engineered a discontinued bike part from photographs and a 3D scan of the broken original, rebuilding it as a clean, parametric CAD model in SolidWorks. The reconstruction was repaired and oriented in Meshmixer for FDM printing as a functional replacement.
+  </div>
+
+  <div style="font-size:11px; color:#9A9A92; text-align:center; margin-top:auto;">
+    More freelance projects added below as work comes in
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

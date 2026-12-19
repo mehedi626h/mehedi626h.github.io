@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Product Design &amp; Rendering</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0; font-family: 'Inter', system-ui, sans-serif;}
+  .tag{ background:#DADADA; color:#6B6B6B; font-size:11px; font-weight:600; padding:4px 10px; border-radius:20px; }
+  .fig{ border-radius:6px; overflow:hidden; background:#DADADA; display:flex; align-items:center; justify-content:center; }
+  .fig img{ width:100%; height:100%; object-fit:cover; display:block; background:#1A1A1A; }
+  .cap{ font-size:10.5px; color:#6B6B6B; margin-top:5px; text-align:center; }
+</style>
+</helmet>
+<div style="width:794px; height:1123px; box-sizing:border-box; background:#FFFFFF; padding:56px 68px 44px 68px; display:flex; flex-direction:column; gap:14px;">
+
+  <div>
+    <div style="font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#3A6B6E; font-weight:700; margin-bottom:8px;">07 — Product Design</div>
+    <h1 style="margin:0; font-size:28px; color:#2E2E2E; font-weight:700; line-height:1.15;">Product Design &amp; Rendering</h1>
+    <div style="display:flex; gap:8px; margin-top:12px; flex-wrap:wrap;">
+      <span class="tag">Industrial Design</span>
+      <span class="tag">SolidWorks</span>
+      <span class="tag">KeyShot / Rendering</span>
+      <span class="tag">Concept Modeling</span>
+    </div>
+  </div>
+
+  <div style="font-size:12.5px; line-height:1.5; color:#4A4A4A; background:#F4F3EF; border-radius:6px; padding:12px 16px;">
+    Self-directed product design and visualization practice — modeling consumer and concept products from scratch and producing studio-quality renders to study form, material, and lighting.
+  </div>
+
+  <!-- 4x2 grid of product renders -->
+  <div style="display:grid; grid-template-columns: 1fr 1fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap:12px; flex:1;">
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/a7de863ec5a5a1054cfaa3f5c678698e.jpg" alt="Concept camera render with detachable handgrip module">
+      </div>
+      <div class="cap">Concept camera system</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1; background:#C9B73A;">
+        <img src="./assets/71d6d18db56d6c149066c8270f16da63.jpg" alt="Studio render of a sculptural ceramic flower vase">
+      </div>
+      <div class="cap">Sculptural vase — studio render</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/e4f14b961c87b14c44df4fbe367ee85a.jpg" alt="Exploded view render of a USB flash drive showing internal components">
+      </div>
+      <div class="cap">USB flash drive — exploded assembly</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/c433eec38e5b3a975c3e9923fb5757f0.jpg" alt="Render of two perfume bottle designs with spray caps">
+      </div>
+      <div class="cap">Perfume bottle concepts</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1; background:#1A1A1A;">
+        <img src="./assets/b8c7f5fb9a1d84394a347ac60c3a6945.jpg" alt="Rugged tablet concept render showing screen and rear camera housing">
+      </div>
+      <div class="cap">Rugged tablet concept</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/3eed924e40f425d908f069fe2b93bb8a.jpg" alt="Close-up render of a minimalist remote control on fabric upholstery">
+      </div>
+      <div class="cap">Minimalist remote control</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1; background:#1A1A1A;">
+        <img src="./assets/20f2ca9146b9340527ac59fc1fb23aba.jpg" alt="Render of a wooden desk with an articulated task lamp">
+      </div>
+      <div class="cap">Desk &amp; articulated task lamp</div>
+    </div>
+    <div style="display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/5c5a27d28f2b2337abe15868e19ef8fb.jpg" alt="Render of a fixed-blade knife with riveted wooden handle">
+      </div>
+      <div class="cap">Fixed-blade knife — material study</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

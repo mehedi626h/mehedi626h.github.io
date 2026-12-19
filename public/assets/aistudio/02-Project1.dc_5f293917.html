@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Topology Optimization — VESA Monitor Mount</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0; font-family: 'Inter', system-ui, sans-serif;}
+  .tag{ background:#DADADA; color:#6B6B6B; font-size:12px; font-weight:600; padding:5px 12px; border-radius:20px; }
+  .fig{ border-radius:6px; overflow:hidden; background:#2E2E2E; display:flex; align-items:center; justify-content:center; }
+  .fig img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .cap{ font-size:11px; color:#6B6B6B; margin-top:6px; text-align:center; }
+</style>
+</helmet>
+<div style="width:794px; height:1123px; box-sizing:border-box; background:#FFFFFF; padding:64px 72px 56px 72px; display:flex; flex-direction:column; gap:18px;">
+
+  <div>
+    <div style="font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#3A6B6E; font-weight:700; margin-bottom:8px;">02 — Project 01</div>
+    <h1 style="margin:0; font-size:32px; color:#2E2E2E; font-weight:700; line-height:1.15;">Topology Optimization of a VESA Monitor Mount</h1>
+    <div style="display:flex; gap:8px; margin-top:12px;">
+      <span class="tag">ANSYS Topology Optimization</span>
+      <span class="tag">Static Structural FEA</span>
+      <span class="tag">SolidWorks</span>
+    </div>
+  </div>
+
+  <!-- Hero: topology density result -->
+  <div class="fig" style="height:260px;">
+    <img src="./assets/7bc144495e9ad594216feffb15a114e0.png" alt="Ansys topology density result showing optimized load path of the monitor mount">
+  </div>
+  <div class="cap">Topology density result — Ansys Mechanical, Iteration 24 (SIMP method)</div>
+
+  <!-- Description -->
+  <div style="font-size:14px; line-height:1.55; color:#4A4A4A; background:#F4F3EF; border-radius:6px; padding:16px 18px;">
+    Co-authored with Ishraq Farhan Sajid at RUET. A baseline VESA-compliant monitor mount bracket was modeled and validated through static structural FEA, then SIMP-based topology optimization minimized compliance under a volume-fraction constraint to recover the true load path. The optimized geometry was reconstructed into an editable CAD model and re-validated — achieving a <b>27% mass reduction</b> against the initial design concept, with final material selection via Ashby charts, a weighted decision matrix, and TOPSIS ranking.
+  </div>
+
+  <!-- Two supporting images: deformation + CAD drawing -->
+  <div style="display:flex; gap:16px; flex:1;">
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1;">
+        <img src="./assets/638da4028fae0f92727831629e18bc4e.png" alt="Total deformation contour plot from static structural analysis">
+      </div>
+      <div class="cap">Total deformation — static structural validation</div>
+    </div>
+    <div style="flex:1; display:flex; flex-direction:column;">
+      <div class="fig" style="flex:1; background:#F4F3EF;">
+        <img src="./assets/4af5b8ec4f5098cb0de4883314275b4a.webp" alt="3D printed prototype of the optimized VESA monitor mount installed on a monitor arm">
+      </div>
+      <div class="cap">Printed prototype — installed on monitor arm</div>
+    </div>
+  </div>
+
+  <!-- Engineering drawing strip -->
+  <div class="fig" style="height:170px; background:#EFEEE7;">
+    <img src="./assets/803461103f47ed51b225f0cb3a4bfcf7.jpg" alt="Engineering drawing sheet of the final VESA monitor mount with dimensions">
+  </div>
+  <div class="cap">Final manufacturing drawing — VESA monitor mount, Sheet 1 of 1</div>
+
+  <!-- Key results strip -->
+  <div style="display:flex; gap:16px;">
+    <div style="flex:1; background:#2E2E2E; border-radius:8px; padding:14px; text-align:center;">
+      <div style="color:#3A6B6E; font-size:22px; font-weight:700;">27%</div>
+      <div style="color:#C7C7C7; font-size:11px; margin-top:3px;">MASS REDUCTION<br>vs. initial concept</div>
+    </div>
+    <div style="flex:1; background:#2E2E2E; border-radius:8px; padding:14px; text-align:center;">
+      <div style="color:#3A6B6E; font-size:22px; font-weight:700;">~5%</div>
+      <div style="color:#C7C7C7; font-size:11px; margin-top:3px;">MASS REDUCTION<br>vs. commercial baseline</div>
+    </div>
+    <div style="flex:1; background:#2E2E2E; border-radius:8px; padding:14px; text-align:center;">
+      <div style="color:#3A6B6E; font-size:22px; font-weight:700;">24</div>
+      <div style="color:#C7C7C7; font-size:11px; margin-top:3px;">OPTIMIZATION<br>ITERATIONS</div>
+    </div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

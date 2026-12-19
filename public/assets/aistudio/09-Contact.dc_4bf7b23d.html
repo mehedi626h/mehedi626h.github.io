@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Contact</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0; font-family: 'Inter', system-ui, sans-serif;}
+  .placeholder{
+    border: 2.5px dashed #9A9A9A;
+    background: repeating-linear-gradient(135deg, #1F4257 0 10px, #1F4257 10px 20px);
+    color: #C7C7C7;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    font-size: 14px; font-weight:600; letter-spacing:0.02em;
+    border-radius: 6px;
+  }
+  .row{ display:flex; align-items:center; gap:18px; padding:18px 0; border-bottom:1px solid #3C3C3C; }
+  .icon{ width:44px; height:44px; border-radius:50%; background:#3A6B6E; flex-shrink:0; display:flex; align-items:center; justify-content:center; color:#2E2E2E; font-weight:700; font-size:16px; }
+</style>
+</helmet>
+<div style="width:794px; height:1123px; box-sizing:border-box; background:#2E2E2E; padding:72px; display:flex; flex-direction:column; gap:40px;">
+
+  <div>
+    <div style="font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#3A6B6E; font-weight:700; margin-bottom:10px;">09 — Get in Touch</div>
+    <h1 style="margin:0; font-size:40px; color:#FFFFFF; font-weight:700;">Let's Connect</h1>
+  </div>
+
+  <div>
+    <div class="row">
+      <div class="icon">@</div>
+      <div style="flex:1;">
+        <div style="color:#6B6B6B; font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">Email</div>
+        <div style="color:#FFFFFF; font-size:17px; margin-top:2px;">ADD YOUR EMAIL HERE</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="icon">☎</div>
+      <div style="flex:1;">
+        <div style="color:#6B6B6B; font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">Phone</div>
+        <div style="color:#FFFFFF; font-size:17px; margin-top:2px;">ADD YOUR PHONE NUMBER</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="icon">in</div>
+      <div style="flex:1;">
+        <div style="color:#6B6B6B; font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">LinkedIn</div>
+        <div style="color:#FFFFFF; font-size:17px; margin-top:2px;">ADD YOUR LINKEDIN URL</div>
+      </div>
+    </div>
+    <div class="row">
+      <div class="icon">◎</div>
+      <div style="flex:1;">
+        <div style="color:#6B6B6B; font-size:12px; text-transform:uppercase; letter-spacing:0.08em;">Portfolio Site / GitHub</div>
+        <div style="color:#FFFFFF; font-size:17px; margin-top:2px;">ADD YOUR WEBSITE OR GITHUB</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QR code placeholder -->
+  <div class="placeholder" style="width:160px; height:160px; align-self:center; margin-top:12px;">
+    ADD QR CODE<br>(optional)
+  </div>
+
+  <div style="flex:1;"></div>
+
+  <div style="text-align:center; color:#6B6B6B; font-size:13px; padding-top:20px; border-top:1px solid #3C3C3C;">
+    Mehedi · Rajshahi, Bangladesh
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

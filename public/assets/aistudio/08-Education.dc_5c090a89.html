@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tools &amp; Certifications</title>
+<script src="./_runtime/react.js"></script>
+<script src="./_runtime/react-dom.js"></script>
+<script src="./_runtime/support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+  body{margin:0; font-family: 'Inter', system-ui, sans-serif;}
+  .placeholder{
+    border: 2.5px dashed #3A6B6E;
+    background: repeating-linear-gradient(135deg, #EAEFEF 0 10px, #DCE8E8 10px 20px);
+    color: #1F4257;
+    display:flex; align-items:center; justify-content:center;
+    text-align:center;
+    font-size: 14px; font-weight:600; letter-spacing:0.02em;
+    border-radius: 6px;
+  }
+  .tool{ background:#DADADA; border-radius:8px; padding:20px 12px; text-align:center; font-size:15px; font-weight:700; color:#2E2E2E; }
+  .cert-row{ display:flex; justify-content:space-between; align-items:baseline; padding:12px 0; border-bottom:1px dashed #DADADA; }
+  .cert-name{ color:#2E2E2E; font-weight:700; font-size:15px; }
+  .cert-issuer{ color:#6B6B6B; font-size:13px; margin-top:2px; }
+  .cert-year{ color:#9A9A9A; font-size:12.5px; white-space:nowrap; }
+</style>
+</helmet>
+<div style="width:794px; height:1123px; box-sizing:border-box; background:#FFFFFF; padding:60px 68px 48px 68px; display:flex; flex-direction:column; gap:36px;">
+
+  <div>
+    <div style="font-size:13px; letter-spacing:0.18em; text-transform:uppercase; color:#3A6B6E; font-weight:700; margin-bottom:8px;">08 — Background</div>
+    <h1 style="margin:0; font-size:34px; color:#2E2E2E; font-weight:700;">Tools &amp; Certifications</h1>
+  </div>
+
+  <div>
+    <h2 style="margin:0 0 16px 0; font-size:20px; color:#2E2E2E; font-weight:700;">Software &amp; Tools</h2>
+    <div style="display:grid; grid-template-columns: repeat(3, 1fr); gap:16px;">
+      <div class="tool">ANSYS</div>
+      <div class="tool">COMSOL</div>
+      <div class="tool">SolidWorks</div>
+      <div class="tool">Fusion 360</div>
+      <div class="placeholder" style="height:auto; border-radius:8px; padding:20px 12px;">+ ADD</div>
+      <div class="placeholder" style="height:auto; border-radius:8px; padding:20px 12px;">+ ADD</div>
+    </div>
+  </div>
+
+  <div style="flex:1;">
+    <h2 style="margin:0 0 14px 0; font-size:20px; color:#2E2E2E; font-weight:700;">Certifications &amp; Courses</h2>
+    <div class="cert-row">
+      <div>
+        <div class="cert-name">Certified SOLIDWORKS Design Professional (CSWP)</div>
+        <div class="cert-issuer">Dassault Systèmes</div>
+      </div>
+      <div class="cert-year">May 2026</div>
+    </div>
+    <div class="cert-row">
+      <div>
+        <div class="cert-name">Certified SOLIDWORKS Design Associate (CSWA)</div>
+        <div class="cert-issuer">Dassault Systèmes</div>
+      </div>
+      <div class="cert-year">May 2026</div>
+    </div>
+    <div class="cert-row">
+      <div>
+        <div class="cert-name">Finite Element Analysis — Convergence &amp; Mesh Independence</div>
+        <div class="cert-issuer">Coursera</div>
+      </div>
+      <div class="cert-year">Jun 2026</div>
+    </div>
+    <div class="cert-row">
+      <div>
+        <div class="cert-name">Innovate with ANSYS Simulation Tools</div>
+        <div class="cert-issuer">Coursera</div>
+      </div>
+      <div class="cert-year"></div>
+    </div>
+    <div class="cert-row" style="border-bottom:none;">
+      <div>
+        <div class="cert-name">GCI World</div>
+        <div class="cert-issuer">Matsuo-Iwasawa Lab, University of Tokyo</div>
+      </div>
+      <div class="cert-year"></div>
+    </div>
+    <div class="placeholder" style="height:48px; margin-top:16px; font-size:13px;">+ ADD MORE CERTIFICATIONS</div>
+  </div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":794,"height":1123}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
